@@ -18,6 +18,7 @@ export const site = {
   checklist: { url: "/files/money-clarity-checklist.pdf", label: "Get the free Money Clarity Checklist" }, // PLACEHOLDER: replace PDF
   headshot: "/images/navneet.jpeg", // PLACEHOLDER: add approved headshot
   headshot2:"/images/navneet2.jpeg",
+  headshot3:"/images/navneet3.jpeg",
   formEndpoint: "PLACEHOLDER_FORM_ENDPOINT", // PLACEHOLDER: connect a secure form backend
   siteUrl: "https://PLACEHOLDER-DOMAIN.com", // PLACEHOLDER: replace with production domain
   metaPixelId: "", // Optional; no tracking script loads unless an ID is supplied.
