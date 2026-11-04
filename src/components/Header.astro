@@ -13,48 +13,168 @@ const links = [
     <a href="#top" class="serif text-xl font-bold tracking-tight sm:text-2xl" aria-label={site.name}>
       Navjeet <span class="text-gold-2">Kaur</span> Phagura
     </a>
+
     <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-      {links.map(link=>
-  <a
-    class="flex items-center gap-2 text-md font-bold text-white/80 transition-colors hover:text-gold-2"
-    href={link.href}
-  >
-    <i class={link.icon} aria-hidden="true"></i>
-    <span>{link.label}</span>
-  </a>
-)}
+      {links.map(link =>
+        <a
+          class="flex items-center gap-2 text-md font-bold text-white/80 transition-colors hover:text-gold-2"
+          href={link.href}
+        >
+          <i class={link.icon} aria-hidden="true"></i>
+          <span>{link.label}</span>
+        </a>
+      )}
     </nav>
+
     <a class="btn btn-primary hidden !min-h-[44px] !px-4 !text-sm lg:inline-flex" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
-    <button id="menu-toggle" class="grid h-12 w-12 place-items-center rounded-xl border border-white/30 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+
+    <!-- Toggle: hamburger and X crossfade -->
+    <button
+      id="menu-toggle"
+      class="relative grid h-12 w-12 place-items-center rounded-xl border border-white/30 lg:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <i class="fa-solid fa-bars toggle-icon icon-bars text-xl" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark toggle-icon icon-close text-xl" aria-hidden="true"></i>
     </button>
   </div>
-  <div id="mobile-menu" class="fixed inset-0 z-[-1] hidden min-h-screen bg-navy px-7 pb-12 pt-28 lg:hidden" aria-hidden="true">
+
+  <!-- Mobile menu (no `hidden` class, so it can animate) -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu fixed inset-0 z-[-1] h-[100dvh] overflow-y-auto bg-navy px-7 pb-12 pt-28 lg:hidden"
+    aria-hidden="true"
+  >
     <nav class="container-site flex flex-col gap-7" aria-label="Mobile navigation">
-      {links.map(link=><a class="serif text-3xl text-white" href={link.href}>{link.label}</a>)}
-      <a class="btn btn-primary mt-3 w-full" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
-      <a href={`mailto:${site.email}`} class="text-white/75">{site.email}</a>
-      <a href={site.phoneHref} class="text-white/75">{site.phone}</a>
-      <a href={site.instagram.url} target="_blank" rel="noopener" class="text-gold-2">{site.instagram.handle}</a>
+      {links.map((link, i) =>
+        <a
+          class="mobile-link serif flex items-center gap-4 text-3xl text-white"
+          style={`--i:${i}`}
+          href={link.href}
+        >
+          <i class={`${link.icon} w-8 text-center text-2xl text-gold-2`} aria-hidden="true"></i>
+          <span>{link.label}</span>
+        </a>
+      )}
+      <a class="mobile-link btn btn-primary mt-3 w-full" style={`--i:${links.length}`} href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
+      <a class="mobile-link flex items-center gap-4 text-white/75" style={`--i:${links.length + 1}`} href={`mailto:${site.email}`}>
+  <i class="fa-solid fa-envelope w-8 text-center text-lg text-gold-2" aria-hidden="true"></i>
+  <span>{site.email}</span>
+</a>
+<a class="mobile-link flex items-center gap-4 text-white/75" style={`--i:${links.length + 2}`} href={site.phoneHref}>
+  <i class="fa-solid fa-phone w-8 text-center text-lg text-gold-2" aria-hidden="true"></i>
+  <span>{site.phone}</span>
+</a>
+      <a class="mobile-link flex items-center text-white/75 gap-4" style={`--i:${links.length + 3}`} href={site.instagram.url} target="_blank" rel="noopener">
+  <i class="fa-brands fa-instagram w-8 text-gold-2 text-center text-lg" aria-hidden="true"></i>
+  <span>{site.instagram.handle}</span>
+</a>
     </nav>
   </div>
 </header>
+
+<style>
+  /* Toggle icon crossfade */
+  .toggle-icon {
+    position: absolute;
+    transition: opacity 0.25s ease, transform 0.3s ease;
+  }
+  .icon-bars { opacity: 1; transform: rotate(0) scale(1); }
+  .icon-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  #menu-toggle[aria-expanded="true"] .icon-bars { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  #menu-toggle[aria-expanded="true"] .icon-close { opacity: 1; transform: rotate(0) scale(1); }
+
+  /* Menu panel: fade + slide. Visibility is delayed on close so the fade-out can finish. */
+  .mobile-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0s;
+  }
+
+  /* Staggered link reveal */
+  .mobile-link {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .mobile-menu.is-open .mobile-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(var(--i) * 60ms + 100ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu, .mobile-link, .toggle-icon { transition: none !important; }
+  }
+</style>
+
 <script>
-  const header=document.querySelector("#site-header");
-  const toggle=document.querySelector("#menu-toggle");
-  const menu=document.querySelector("#mobile-menu");
-  const closeMenu=()=>{menu?.classList.add("hidden");menu?.setAttribute("aria-hidden","true");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open menu");document.body.classList.remove("overflow-hidden");};
-  const openMenu=()=>{menu?.classList.remove("hidden");menu?.setAttribute("aria-hidden","false");toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close menu");document.body.classList.add("overflow-hidden");menu?.querySelector("a")?.focus();};
-  toggle?.addEventListener("click",()=>toggle.getAttribute("aria-expanded")==="true"?closeMenu():openMenu());
-  menu?.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-  document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&toggle?.getAttribute("aria-expanded")==="true"){closeMenu();toggle.focus();}
-    if(e.key==="Tab"&&toggle?.getAttribute("aria-expanded")==="true"){
-      const items=[...menu.querySelectorAll("a")];const first=items[0],last=items.at(-1);
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  const header = document.querySelector("#site-header");
+  const toggle = document.querySelector("#menu-toggle");
+  const menu = document.querySelector("#mobile-menu");
+
+  const closeMenu = () => {
+    menu?.classList.remove("is-open");
+    menu?.setAttribute("aria-hidden", "true");
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Open menu");
+    document.body.classList.remove("overflow-hidden");
+  };
+
+  const openMenu = () => {
+    menu?.classList.add("is-open");
+    menu?.setAttribute("aria-hidden", "false");
+    toggle?.setAttribute("aria-expanded", "true");
+    toggle?.setAttribute("aria-label", "Close menu");
+    document.body.classList.add("overflow-hidden");
+  };
+
+  toggle?.addEventListener("click", () =>
+    toggle.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu()
+  );
+
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+  document.addEventListener("keydown", (e) => {
+    const isOpen = toggle?.getAttribute("aria-expanded") === "true";
+    if (!isOpen) return;
+
+    if (e.key === "Escape") {
+      closeMenu();
+      toggle.focus();
+    }
+
+    if (e.key === "Tab") {
+      // Keep focus inside: the X button + menu links
+      const items = [toggle, ...menu.querySelectorAll("a")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
-  const updateHeader=()=>header?.classList.toggle("bg-navy/95",window.scrollY>40);
-  window.addEventListener("scroll",updateHeader,{passive:true});updateHeader();
+
+  // If the window is resized to desktop while the menu is open, reset it
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+    if (e.matches) closeMenu();
+  });
+
+  const updateHeader = () =>
+    header?.classList.toggle("bg-navy/95", window.scrollY > 40);
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
 </script>

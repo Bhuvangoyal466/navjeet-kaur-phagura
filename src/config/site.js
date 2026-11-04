@@ -9,7 +9,10 @@ export const site = {
   email: "nphaguraexperior@gmail.com",
   phone: "236-889-6927",
   phoneHref: "tel:+12368896927",
-  instagram: { url: "https://www.instagram.com/beyondthefinance/" },
+  instagram: {
+  url: "https://www.instagram.com/beyondthefinance/",
+  handle: "@beyondthefinance"
+},
   linkedin: { url: "https://ca.linkedin.com/in/nav333" },
   booking: { url: "https://calendly.com/nphaguraexperior/45minutes", label: "Book your free review" },
   checklist: { url: "/files/money-clarity-checklist.pdf", label: "Get the free Money Clarity Checklist" }, // PLACEHOLDER: replace PDF
