@@ -1,0 +1,302 @@
+
+---
+import { site } from "../config/site.js";
+---
+
+<section id="checklist" class="section-pad bg-white">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+
+    <!-- Left content -->
+    <div>
+      <p class="eyebrow text-gold">A free resource</p>
+
+      <h2 class="mt-4 text-navy">
+        Make your next money move with more clarity.
+      </h2>
+
+      <p class="mt-5 text-muted">
+        Get the free Money Clarity Checklist and bring your questions,
+        priorities and next steps into focus.
+      </p>
+
+      <ul class="mt-7 space-y-3 text-muted">
+        <li>• A simple place to organise your financial questions</li>
+        <li>• Prompts to help you think about what matters next</li>
+        <li>• A practical starting point for a conversation</li>
+      </ul>
+    </div>
+
+    <!-- Right form card -->
+    <div class="card-shadow rounded-2xl border border-line bg-cream p-6 sm:p-9">
+
+      <div id="lead-form-wrap">
+
+        <h3 class="text-navy">Get your free checklist</h3>
+
+        <p class="mt-2 text-sm text-muted">
+          Fill in the details below and you'll be able to access it straight away.
+        </p>
+
+        <!-- Web3Forms Lead Form -->
+        <form
+          id="lead-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="mt-7 space-y-5"
+          novalidate
+        >
+
+          <!-- Web3Forms Configuration -->
+          <input
+            type="hidden"
+            name="access_key"
+            value="c96419cc-0396-4862-9137-e04ef6095dd0"
+          />
+
+          <input
+            type="hidden"
+            name="subject"
+            value="New Money Clarity Checklist Lead"
+          />
+
+          <input
+            type="hidden"
+            name="from_name"
+            value="Navjeet Kaur Phagura - Financial Consultant"
+          />
+
+          <input
+            type="hidden"
+            name="replyto"
+            value=""
+          />
+
+          <!-- Honeypot Spam Protection -->
+          <div class="hidden" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <!-- First Name -->
+          <div>
+            <label
+              class="mb-2 block text-sm font-semibold text-ink"
+              for="firstName"
+            >
+              First name *
+            </label>
+
+            <input
+              class="form-control w-full rounded-xl border border-line bg-white px-4 py-3"
+              id="firstName"
+              name="firstName"
+              type="text"
+              autocomplete="given-name"
+              maxlength="60"
+              required
+              aria-describedby="firstName-error"
+            />
+
+            <p
+              id="firstName-error"
+              class="field-error mt-1 text-sm text-error"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label
+              class="mb-2 block text-sm font-semibold text-ink"
+              for="email"
+            >
+              Email address *
+            </label>
+
+            <input
+              class="form-control w-full rounded-xl border border-line bg-white px-4 py-3"
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              required
+              aria-describedby="email-error"
+            />
+
+            <p
+              id="email-error"
+              class="field-error mt-1 text-sm text-error"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label
+              class="mb-2 block text-sm font-semibold text-ink"
+              for="phone"
+            >
+              Mobile number *
+            </label>
+
+            <input
+              class="form-control w-full rounded-xl border border-line bg-white px-4 py-3"
+              id="phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="(604) 555-0123"
+              required
+              aria-describedby="phone-error"
+            />
+
+            <p
+              id="phone-error"
+              class="field-error mt-1 text-sm text-error"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <!-- Financial Interest -->
+          <div>
+            <label
+              class="mb-2 block text-sm font-semibold text-ink"
+              for="interest"
+            >
+              What would you like help with? *
+            </label>
+
+            <select
+              class="form-control w-full rounded-xl border border-line bg-white px-4 py-3"
+              id="interest"
+              name="interest"
+              required
+              aria-describedby="interest-error"
+            >
+              <option value="">Choose one</option>
+              <option>Protecting my family</option>
+              <option>Saving for my kids (RESP)</option>
+              <option>Saving on taxes (TFSA, RRSP, FHSA)</option>
+              <option>Building long-term wealth</option>
+              <option>Protecting my business</option>
+              <option>Just exploring</option>
+            </select>
+
+            <p
+              id="interest-error"
+              class="field-error mt-1 text-sm text-error"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          
+
+          <!-- Submit Button -->
+          <button
+            id="lead-submit"
+            class="btn btn-primary w-full"
+            type="submit"
+          >
+            Get my free checklist
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Success Section -->
+      <div id="lead-success" class="hidden" role="status" aria-live="polite">
+  <p class="eyebrow text-success">You're all set</p>
+
+  <h3 id="success-title" class="mt-3 text-navy">
+    You're in!
+  </h3>
+
+  <p class="mt-3 text-muted">
+    You'll Hear back from us soon. Meanwhile you can also book a free
+    conversation whenever you're ready.
+  </p>
+
+  <div class="mt-7">
+    <a
+      id="book-prefilled"
+      class="btn btn-primary w-full"
+      href={site.booking.url}
+      target="_blank"
+      rel="noopener"
+    >
+      Book my free 45-minute call
+    </a>
+  </div>
+</div>
+
+      <!-- Error Section -->
+      <div
+        id="lead-error"
+        class="mt-4 hidden rounded-xl border border-error/30 bg-white p-4 text-sm text-error"
+        role="alert"
+      >
+        Something went wrong. Please try again, or send a message on
+        <a
+          class="underline"
+          href={site.instagram.url}
+          target="_blank"
+          rel="noopener"
+        >
+          Instagram
+        </a>.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="lead-toast"
+    class="fixed bottom-6 right-6 z-[100] hidden max-w-sm items-center gap-3 rounded-xl border border-line bg-white px-5 py-4 shadow-2xl"
+    role="status"
+    aria-live="polite"
+  >
+
+    <span id="toast-icon" class="text-xl text-success">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    </span>
+
+    <div class="min-w-0">
+      <p id="toast-title" class="font-semibold text-navy">
+        Submission successful!
+      </p>
+
+      <p id="toast-message" class="mt-1 text-sm text-muted">
+        Your checklist is ready.
+      </p>
+    </div>
+
+    <button
+      id="toast-close"
+      type="button"
+      class="ml-auto text-muted hover:text-navy"
+      aria-label="Close notification"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+  </div>
+</section>
+
+

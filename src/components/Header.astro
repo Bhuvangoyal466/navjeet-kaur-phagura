@@ -1,0 +1,60 @@
+---
+import { site } from "../config/site.js";
+const links = [
+  { href: "#about", label: "About", icon: "fa-solid fa-user" },
+  { href: "#paths", label: "How I help", icon: "fa-solid fa-hand-holding-heart" },
+  { href: "#checklist", label: "Checklist", icon: "fa-solid fa-list-check" },
+  { href: "#faq", label: "FAQ", icon: "fa-solid fa-circle-question" },
+  { href: "#contact", label: "Contact", icon: "fa-solid fa-envelope" }
+];
+---
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 text-white transition-all duration-300">
+  <div class="container-site flex min-h-[82px] items-center justify-between gap-4">
+    <a href="#top" class="serif text-xl font-bold tracking-tight sm:text-2xl" aria-label={site.name}>
+      Navjeet <span class="text-gold-2">Kaur</span> Phagura
+    </a>
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+      {links.map(link=>
+  <a
+    class="flex items-center gap-2 text-md font-bold text-white/80 transition-colors hover:text-gold-2"
+    href={link.href}
+  >
+    <i class={link.icon} aria-hidden="true"></i>
+    <span>{link.label}</span>
+  </a>
+)}
+    </nav>
+    <a class="btn btn-primary hidden !min-h-[44px] !px-4 !text-sm lg:inline-flex" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
+    <button id="menu-toggle" class="grid h-12 w-12 place-items-center rounded-xl border border-white/30 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="fixed inset-0 z-[-1] hidden min-h-screen bg-navy px-7 pb-12 pt-28 lg:hidden" aria-hidden="true">
+    <nav class="container-site flex flex-col gap-7" aria-label="Mobile navigation">
+      {links.map(link=><a class="serif text-3xl text-white" href={link.href}>{link.label}</a>)}
+      <a class="btn btn-primary mt-3 w-full" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
+      <a href={`mailto:${site.email}`} class="text-white/75">{site.email}</a>
+      <a href={site.phoneHref} class="text-white/75">{site.phone}</a>
+      <a href={site.instagram.url} target="_blank" rel="noopener" class="text-gold-2">{site.instagram.handle}</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const header=document.querySelector("#site-header");
+  const toggle=document.querySelector("#menu-toggle");
+  const menu=document.querySelector("#mobile-menu");
+  const closeMenu=()=>{menu?.classList.add("hidden");menu?.setAttribute("aria-hidden","true");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open menu");document.body.classList.remove("overflow-hidden");};
+  const openMenu=()=>{menu?.classList.remove("hidden");menu?.setAttribute("aria-hidden","false");toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close menu");document.body.classList.add("overflow-hidden");menu?.querySelector("a")?.focus();};
+  toggle?.addEventListener("click",()=>toggle.getAttribute("aria-expanded")==="true"?closeMenu():openMenu());
+  menu?.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&toggle?.getAttribute("aria-expanded")==="true"){closeMenu();toggle.focus();}
+    if(e.key==="Tab"&&toggle?.getAttribute("aria-expanded")==="true"){
+      const items=[...menu.querySelectorAll("a")];const first=items[0],last=items.at(-1);
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  const updateHeader=()=>header?.classList.toggle("bg-navy/95",window.scrollY>40);
+  window.addEventListener("scroll",updateHeader,{passive:true});updateHeader();
+</script>

@@ -1,0 +1,42 @@
+---
+import { site } from "../config/site.js";
+---
+<section id="about" class="section-pad overflow-hidden bg-navy text-white">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
+    <div class="about-image relative mx-auto w-full max-w-[390px]">
+      <div class="absolute -inset-3 rounded-3xl border border-gold/60"></div>
+      <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-navy-2">
+        <img src={site.headshot2} alt="Navjeet Kaur Phagura, financial consultant" width="640" height="800" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+        <div class="absolute inset-0 hidden place-items-center text-6xl font-semibold tracking-widest text-gold-2">NKP</div>
+      </div>
+    </div>
+    <div class="about-copy"><p class="eyebrow text-gold-2">Meet your guide</p><h2 class="mt-4">Hi, I'm Navjeet</h2>
+      <p class="mt-7 text-lg text-white/75">I help families and business owners make confident money decisions, from protecting the people they love to planning for what comes next.</p>
+      <p class="mt-5 text-white/75">My approach is simple: understand your goals first, then build a plan around your life, your security and your peace of mind.</p>
+      <p class="mt-5 text-white/75">On Instagram I share bite-sized lessons about money. The Money Clarity Checklist brings the most useful ones together in one place.</p>
+      <blockquote class="serif mt-8 border-l-2 border-gold pl-5 text-2xl italic text-gold-2">{site.motto}</blockquote>
+      <p class="mt-7 text-sm text-white/60">Financial Consultant, {site.firm}</p>
+      <div class="mt-6 flex flex-wrap gap-5 text-sm">
+  <a
+    class="text-gold-2 underline underline-offset-4 inline-flex items-center gap-2"
+    href={site.instagram.url}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <i class="fa-brands fa-instagram"></i>
+    Instagram {site.instagram.handle}
+  </a>
+
+  <a
+    class="text-gold-2 underline underline-offset-4 inline-flex items-center gap-2"
+    href={site.linkedin.url}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <i class="fa-brands fa-linkedin"></i>
+    LinkedIn
+  </a>
+</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { site } from "../config/site.js";
+const family=["Understand how your TFSA, RRSP and FHSA can work together","Protect your income and your family if life happens","Save for your children's future (RESP)","Get a clear, simple plan with no jargon"];
+const business=["Protect yourself, your family and your business","Plan for your income and your future as an owner","Understand your options in plain language","One clear next step, no pressure"];
+---
+<section id="paths" class="section-pad bg-white">
+  <div class="container-site">
+    <div class="mx-auto mb-14 max-w-2xl text-center"><p class="eyebrow text-gold">How I help</p><h2 class="mt-4 text-navy">Where would you like to start?</h2><p class="mt-4 text-muted">Two ways I can help. Pick the one that fits you.</p></div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="path-card card-shadow rounded-2xl border border-line bg-cream p-8 md:p-10">
+        <div class="mb-7 grid h-14 w-14 place-items-center rounded-2xl bg-navy text-gold-2"><i class="fa-solid fa-house-user text-2xl"></i></div>
+        <p class="eyebrow text-gold">For families</p><h3 class="mt-3 text-navy">Plan and protect your family</h3>
+        <!-- PLACEHOLDER: confirm product and topic wording with Experior compliance -->
+        <ul class="mt-7 space-y-4 text-muted">{family.map(item=><li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold"></span><span>{item}</span></li>)}</ul>
+        <a class="btn btn-primary mt-9 w-full sm:w-auto" href={site.booking.url} target="_blank" rel="noopener">Book a free review</a>
+      </article>
+      <article class="path-card card-shadow rounded-2xl border border-line bg-cream p-8 md:p-10">
+        <div class="mb-7 grid h-14 w-14 place-items-center rounded-2xl bg-navy text-gold-2"><i class="fa-solid fa-briefcase text-2xl"></i></div>
+        <p class="eyebrow text-gold">For business owners</p><h3 class="mt-3 text-navy">Protect and plan around your business</h3>
+        <!-- PLACEHOLDER: confirm product and topic wording with Experior compliance -->
+        <ul class="mt-7 space-y-4 text-muted">{business.map(item=><li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold"></span><span>{item}</span></li>)}</ul>
+        <a class="btn btn-primary mt-9 w-full sm:w-auto" href={site.booking.url} target="_blank" rel="noopener">Book a free review</a>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import { site } from "../config/site.js";
+---
+<div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-2xl lg:hidden">
+  <a class="btn btn-primary w-full" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
+</div>
+<script>
+  const sticky=document.querySelector("#sticky-cta");
+  const hero=document.querySelector("#top");
+  const formSection=document.querySelector("#checklist");
+  if(sticky&&hero&&formSection&&"IntersectionObserver"in window){
+    let heroVisible=true,formVisible=false;
+    const render=()=>sticky.classList.toggle("hidden",heroVisible||formVisible);
+    const heroObserver=new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;render();},{threshold:0});
+    const formObserver=new IntersectionObserver(([entry])=>{formVisible=entry.isIntersecting;render();},{threshold:.08});
+    heroObserver.observe(hero);formObserver.observe(formSection);
+  }
+</script>
