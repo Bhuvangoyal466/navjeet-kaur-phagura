@@ -5,7 +5,7 @@ const services = [
   {
     icon: "fa-solid fa-file-signature",
     title: "Will & Estate Planning",
-    text: "Understand what passes outside your will in Canada and how to plan so your family isn't left with confusion."
+    text: "Understand what passes outside your will and how to plan so your family isn't left with confusion."
   },
   {
     icon: "fa-solid fa-umbrella-beach",
@@ -15,7 +15,12 @@ const services = [
   {
     icon: "fa-solid fa-piggy-bank",
     title: "Tax-Smart Saving",
-    text: "See how a TFSA, RRSP, FHSA and RESP can each fit your plan, plus practical strategies to save on taxes."
+    text: "See how a TFSA, RRSP and FHSA can each fit your plan, plus practical strategies to save on taxes."
+  },
+  {
+    icon: "fa-solid fa-graduation-cap",
+    title: "Kids' Education (RESP)",
+    text: "Understand how an RESP, contributions and government grants can work toward your child's future."
   },
   {
     icon: "fa-solid fa-heart-pulse",
@@ -24,13 +29,18 @@ const services = [
   },
   {
     icon: "fa-solid fa-passport",
-    title: "Super Visa & Visitor Visa Insurance",
-    text: "Bringing parents or family to Canada? Get help understanding the insurance options for Super Visa and visitor visas."
+    title: "Super Visa & Visitor Insurance",
+    text: "Bringing parents or family to Canada? Understand the insurance options for Super Visa and visitor visas."
   },
   {
     icon: "fa-solid fa-chart-line",
     title: "Wealth Creation",
     text: "Set clear goals and explore practical ways to grow your savings, including options like mortgage refinancing."
+  },
+  {
+    icon: "fa-solid fa-building",
+    title: "Business Owner Planning",
+    text: "For incorporated owners: income, retained earnings, protection and exit planning, alongside your accountant."
   }
 ];
 ---
@@ -38,24 +48,24 @@ const services = [
 <section id="services" class="section-pad bg-cream">
   <div class="container-site">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow text-gold">Services</p>
-      <h2 class="mt-4 text-navy">Ways I can help you move forward</h2>
+      <p class="eyebrow text-gold">What I Offer</p>
+      <h2 class="mt-4 text-navy">Eight ways I can help. <em class="font-semibold text-gold">One plan</em> that fits you.</h2>
       <p class="mt-5 text-muted">
-        Every family and business is different. Here are the areas we can look at together.
+        Every family and business is different. Each area is shaped around your life and your goals, with no templates and no one-size-fits-all.
       </p>
     </div>
 
-    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="svc-grid mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s, i) =>
-        <article class="svc-card group relative overflow-hidden rounded-2xl border border-line bg-white p-7 card-shadow" style={`--i:${i}`}>
+        <article class="svc-card group relative rounded-2xl border border-line bg-white p-7 card-shadow" style={`--i:${i}`}>
           <span class="svc-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
 
-          <span class="svc-icon grid h-14 w-14 place-items-center rounded-2xl bg-navy text-xl text-gold-2">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-xl text-gold-2">
             <i class={s.icon} aria-hidden="true"></i>
           </span>
 
-          <h3 class="mt-6 text-xl text-navy">{s.title}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted">{s.text}</p>
+          <h3 class="svc-title mt-6 text-xl text-navy">{s.title}</h3>
+          <p class="svc-text mt-3 text-sm leading-relaxed text-muted">{s.text}</p>
 
           <a
             href={site.booking.url}
@@ -71,86 +81,69 @@ const services = [
         </article>
       )}
     </div>
+
+    <div class="mt-10 text-center">
+      <p class="text-muted">Not sure which one fits? Start with a free conversation.</p>
+      <a class="btn btn-primary mt-4" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
+    </div>
   </div>
 </section>
 
 <style>
-  .svc-card {
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.45s ease, border-color 0.3s ease,
-                opacity 0.6s ease;
-  }
-  .svc-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 50px -20px rgba(16, 32, 66, 0.35);
-    border-color: #e6c35c; /* use your gold hex */
-  }
+  .svc-card { overflow: hidden; transition: background-color .4s ease, border-color .3s ease, opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+  .svc-card:hover { background: #0F1F3D; border-color: #0F1F3D; }
+  .svc-card:hover .svc-title,
+  .svc-card:hover .svc-link { color: #fff; }
+  .svc-card:hover .svc-text { color: rgba(255,255,255,.72); }
 
+  .svc-title, .svc-text, .svc-link { transition: color .35s ease; }
 
-  /* Big faded number */
+  /* Numbers: visibly dark by default, darker on hover */
   .svc-number {
-    position: absolute;
-    top: 14px;
-    right: 22px;
-    font-family: serif;
-    font-size: 3.5rem;
-    font-weight: 700;
-    line-height: 1;
-    color: rgba(16, 32, 66, 0.06);
-    transition: color 0.35s ease, transform 0.45s ease;
+    position: absolute; top: 14px; right: 22px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 3.5rem; font-weight: 700; line-height: 1;
+    color: rgba(15,31,61,.22);
+    transition: color .35s ease;
   }
-  .svc-card:hover .svc-number { color: rgba(224, 192, 96, 0.83); transform: translateY(-4px); }
+  .svc-card:hover .svc-number { color: rgba(227,200,120,.9); }
 
-  /* Arrow nudge */
-  .svc-arrow { transition: transform 0.3s ease; }
+  .svc-arrow { transition: transform .3s ease; }
   .svc-link:hover .svc-arrow { transform: translateX(5px); }
 
-  /* Gold line that grows along the bottom */
   .svc-bar {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 3px;
-    width: 100%;
-    background: linear-gradient(90deg, #e6c35c, #f3dc92);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+    background: linear-gradient(90deg, #C9A24A, #E3C878);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
   }
   .svc-card:hover .svc-bar { transform: scaleX(1); }
 
-  /* Scroll reveal (only active once JS has run, so cards never stay hidden) */
-  #services.svc-ready .svc-card { opacity: 0; transform: translateY(28px); }
+  /* Scroll reveal: only active once JS has run, so cards never stay hidden */
+  #services.svc-ready .svc-card { opacity: 0; transform: translateY(24px); }
   #services.svc-ready .svc-card.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: calc(var(--i) * 80ms);
+    opacity: 1; transform: none;
+    transition-delay: calc(var(--i) * 70ms);
   }
-  #services.svc-ready .svc-card.is-visible:hover { transition-delay: 0s; transform: translateY(-8px); }
+  #services.svc-ready .svc-card.is-visible:hover { transition-delay: 0s; }
 
   @media (prefers-reduced-motion: reduce) {
-    .svc-card, .svc-icon, .svc-number, .svc-arrow, .svc-bar { transition: none !important; }
+    .svc-card, .svc-number, .svc-arrow, .svc-bar, .svc-title, .svc-text, .svc-link { transition: none !important; }
     #services.svc-ready .svc-card { opacity: 1; transform: none; }
   }
 </style>
 
 <script>
   const section = document.querySelector("#services");
-  const cards = document.querySelectorAll(".svc-card");
+  const cards = document.querySelectorAll("#services .svc-card");
 
   if (section && cards.length && "IntersectionObserver" in window) {
     section.classList.add("svc-ready");
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
     cards.forEach((c) => io.observe(c));
   }
 </script>

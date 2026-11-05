@@ -2,8 +2,8 @@
 import { site } from "../config/site.js";
 const links = [
   { href: "#about", label: "About", icon: "fa-solid fa-user" },
-  { href: "#paths", label: "How I help", icon: "fa-solid fa-hand-holding-heart" },
   { href: "#services", label: "Services", icon: "fa-solid fa-briefcase" },
+  { href: "#partners", label: "Partnerships", icon: "fa-solid fa-handshake" },
   { href: "#faq", label: "FAQ", icon: "fa-solid fa-circle-question" },
   { href: "#contact", label: "Contact", icon: "fa-solid fa-envelope" }
 ];
@@ -25,18 +25,18 @@ const contacts = [
   <div id="nav-progress" class="side-progress" aria-hidden="true"></div>
 
   <!-- Brand -->
-<a href="#top" class="flex h-[96px] shrink-0 items-center px-[14px]" aria-label={site.name}>
-  <img
-    src={site.headshot}
-    alt={site.name}
-    width="56"
-    height="56"
-    class="h-14 w-14 shrink-0 rounded-2xl border border-white/15 object-cover object-top transition-transform duration-500 hover:rotate-[-6deg]"
-  />
-  <span class="side-label serif ml-1 whitespace-nowrap text-xl font-bold" style="--i:0">
-    Navjeet <span class="text-gold-2">Kaur</span> Phagura
-  </span>
-</a>
+  <a href="#top" class="flex h-[96px] shrink-0 items-center px-[14px]" aria-label={site.name}>
+    <img
+      src={site.headshot}
+      alt={site.name}
+      width="56"
+      height="56"
+      class="h-14 w-14 shrink-0 rounded-2xl border border-white/15 object-cover object-top transition-transform duration-500 hover:rotate-[-6deg]"
+    />
+    <span class="side-label serif ml-1 whitespace-nowrap text-xl font-bold" style="--i:0">
+      Navjeet <span class="text-gold-2">Kaur</span> Phagura
+    </span>
+  </a>
 
   <!-- Main links -->
   <nav class="relative mt-4 flex flex-col gap-2 px-[14px]" aria-label="Sections">
@@ -57,17 +57,18 @@ const contacts = [
 
   <!-- Bottom: contact + CTA -->
   <div class="mt-auto flex flex-col gap-1 px-[14px] pb-6">
-  <div class="mb-1 flex h-8 items-center">
-  <span class="grid w-14 shrink-0 place-items-center">
-    <span class="side-rule" aria-hidden="true"></span>
-  </span>
-  <span
-    class="side-label whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.2em] text-gold-2"
-    style={`--i:${links.length}`}
-  >
-    Connect with me
-  </span>
-</div>
+    <div class="mb-1 flex h-8 items-center">
+      <span class="grid w-14 shrink-0 place-items-center">
+        <span class="side-rule" aria-hidden="true"></span>
+      </span>
+      <span
+        class="side-label whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.2em] text-gold-2"
+        style={`--i:${links.length}`}
+      >
+        Connect with me
+      </span>
+    </div>
+
     {contacts.map((c, i) =>
       <a
         href={c.href}
@@ -99,7 +100,12 @@ const contacts = [
 </aside>
 
 <!-- ============ MOBILE: top bar + full-screen menu ============ -->
-<header id="mobile-bar" class="fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 lg:hidden">
+<!-- Starts 48px down (below the service-area banner) and slides to top:0 on scroll -->
+<header
+  id="mobile-bar"
+  class="fixed inset-x-0 z-50 text-white transition-colors duration-300 lg:hidden"
+  style="top:48px"
+>
   <div class="container-site flex min-h-[72px] items-center justify-between gap-4">
     <a href="#top" class="serif text-xl font-bold tracking-tight" aria-label={site.name}>
       Navjeet <span class="text-gold-2">Kaur</span> Phagura
@@ -137,23 +143,23 @@ const contacts = [
     </nav>
 
     <div class="mt-auto pt-12">
-  <p
-    class="mobile-link mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold-2"
-    style={`--i:${links.length}`}
-  >
-    Connect with me
-  </p>
-  <div class="mobile-link mb-6 flex items-center gap-6 text-xl text-gold-2" style={`--i:${links.length + 1}`}>
-    {contacts.map(c =>
-      <a href={c.href} aria-label={c.label} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener" : undefined}>
-        <i class={c.icon} aria-hidden="true"></i>
+      <p
+        class="mobile-link mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold-2"
+        style={`--i:${links.length}`}
+      >
+        Connect with me
+      </p>
+      <div class="mobile-link mb-6 flex items-center gap-6 text-xl text-gold-2" style={`--i:${links.length + 1}`}>
+        {contacts.map(c =>
+          <a href={c.href} aria-label={c.label} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener" : undefined}>
+            <i class={c.icon} aria-hidden="true"></i>
+          </a>
+        )}
+      </div>
+      <a class="mobile-link btn btn-primary w-full" style={`--i:${links.length + 2}`} href={site.booking.url} target="_blank" rel="noopener">
+        {site.booking.label}
       </a>
-    )}
-  </div>
-  <a class="mobile-link btn btn-primary w-full" style={`--i:${links.length + 2}`} href={site.booking.url} target="_blank" rel="noopener">
-    {site.booking.label}
-  </a>
-</div>
+    </div>
   </div>
 </header>
 
@@ -216,7 +222,7 @@ const contacts = [
     width: 3px;
     border-radius: 3px;
     background: currentColor;
-    color: #e6c35c; /* fallback gold; change to match your gold-2 */
+    color: #E3C878;
     box-shadow: 0 0 12px currentColor;
   }
 
@@ -227,7 +233,7 @@ const contacts = [
     right: 0;
     width: 2px;
     height: 100%;
-    background: linear-gradient(to bottom, #e6c35c, rgba(230, 195, 92, 0.2));
+    background: linear-gradient(to bottom, #E3C878, rgba(227, 200, 120, 0.2));
     transform-origin: top;
     transform: scaleY(0);
     will-change: transform;
@@ -246,7 +252,7 @@ const contacts = [
 
   /* CTA */
   .book-btn { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-  .book-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(230, 195, 92, 0.55); }
+  .book-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(227, 200, 120, 0.55); }
 
   /* ---------- Mobile ---------- */
   .toggle-icon { position: absolute; transition: opacity 0.25s ease, transform 0.3s ease; }
@@ -284,6 +290,8 @@ const contacts = [
 <script>
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion) document.documentElement.style.scrollBehavior = "smooth";
+
+  const BANNER_H = 48; // must match the h-12 height of ServiceAreaBanner
 
   const sideNav = document.querySelector("#side-nav");
   const mobileBar = document.querySelector("#mobile-bar");
@@ -326,7 +334,7 @@ const contacts = [
   );
   sections.forEach((s) => io.observe(s));
 
-  /* ----- Scroll progress + mobile bar background ----- */
+  /* ----- Scroll progress + mobile bar position/background ----- */
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
@@ -335,7 +343,13 @@ const contacts = [
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       if (progress) progress.style.transform = `scaleY(${max > 0 ? window.scrollY / max : 0})`;
-      mobileBar?.classList.toggle("bg-navy/95", window.scrollY > 40);
+
+      if (mobileBar) {
+        // Sits under the banner at the top, then slides up to top:0
+        mobileBar.style.top = Math.max(0, BANNER_H - window.scrollY) + "px";
+        mobileBar.classList.toggle("bg-navy/95", window.scrollY > 40);
+      }
+
       if (window.scrollY < 200) setActive("");
       else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) setActive("contact");
       ticking = false;

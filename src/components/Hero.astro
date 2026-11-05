@@ -1,25 +1,39 @@
 ---
 import { site } from "../config/site.js";
 ---
-<section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden bg-[radial-gradient(ellipse_at_75%_30%,#1A2F57_0%,#0F1F3D_58%)] pb-20 pt-28 text-white">
+<section id="top" class="relative flex items-center overflow-hidden bg-[radial-gradient(ellipse_at_75%_30%,#1A2F57_0%,#0F1F3D_58%)] pb-20 pt-24 text-white lg:min-h-[calc(100svh-48px)] lg:pt-16">
   <div class="container-site grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
     <div class="hero-copy relative z-10">
       <p class="eyebrow mb-6 text-gold-2">Financial Consultant <span class="mx-2 text-white/40">·</span> {site.firm}</p>
       <h1 class="max-w-3xl">Clarity <em class="font-semibold text-gold-2">beyond</em> the numbers.</h1>
-      <p class="mt-7 max-w-xl text-lg leading-relaxed text-white/75">I help families and business owners in Canada build, protect and plan their wealth with clear, simple advice and no pressure.</p>
+
+      <p class="eyebrow mt-5 ml-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-bold text-gold-2">
+        <a href={site.instagram.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition-colors hover:text-white">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>{site.instagram.handle}
+        </a>
+      </p>
+
+      <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-white/85">
+        <i class="fa-solid fa-earth-americas text-gold-2" aria-hidden="true"></i>
+        Serving clients across Canada &amp; the USA
+      </p>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/75">I help families and business owners across Canada and the USA build, protect and plan their wealth with clear, simple advice and no pressure.</p>
+
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a class="btn btn-primary" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
         <a class="btn btn-outline" href="#checklist">Get the free Money Clarity Checklist</a>
       </div>
       <p class="mt-8 text-sm tracking-wide text-white/65">{site.motto}</p>
     </div>
+
     <div class="hero-visual relative mx-auto w-full max-w-[380px] lg:justify-self-end">
       <div class="absolute -inset-5 rounded-[48%_48%_24px_24px] bg-gradient-to-br from-gold/40 to-navy-2 blur-2xl"></div>
       <div class="relative aspect-[4/5] overflow-hidden rounded-[48%_48%_22px_22px] border border-gold/80 bg-navy-2 shadow-2xl">
         <img src={site.headshot} alt="Navjeet Kaur Phagura, financial consultant" width="720" height="900" fetchpriority="high" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
         <div class="absolute inset-0 hidden place-items-center bg-navy text-6xl font-semibold tracking-widest text-gold-2">NKP</div>
       </div>
-      <p class="relative mt-5 text-center text-sm text-white/65">Langley, BC, Canada</p>
+      <p class="relative mt-5 text-center text-sm text-white/65">Based in Langley, BC · Serving Canada &amp; the USA</p>
     </div>
   </div>
   <div class="absolute -bottom-12 left-0 h-24 w-full rounded-[50%_50%_0_0] bg-cream"></div>

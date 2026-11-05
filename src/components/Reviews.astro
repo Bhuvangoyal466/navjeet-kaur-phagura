@@ -1,0 +1,241 @@
+---
+import { reviews } from "../config/reviews.js";
+---
+
+{reviews.length > 0 && (
+<section id="reviews" class="section-pad bg-cream">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow text-gold">Kind Words</p>
+      <h2 class="mt-4 text-navy">What clients say</h2>
+    </div>
+
+    <div class="rv mt-12" data-carousel role="region" aria-roledescription="carousel" aria-label="Client reviews">
+      <div class="rv-viewport" data-viewport>
+        <div class="rv-track" data-track>
+          {reviews.map((r, i) =>
+            <figure class="rv-slide rounded-2xl border border-line bg-white p-8 card-shadow" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
+              <i class="fa-solid fa-quote-left rv-quote" aria-hidden="true"></i>
+              <div class="mt-4 flex gap-1 text-gold" aria-label={`${r.rating ?? 5} out of 5 stars`}>
+                {Array.from({ length: r.rating ?? 5 }).map(() => <i class="fa-solid fa-star text-sm" aria-hidden="true"></i>)}
+              </div>
+              <blockquote class="mt-4 text-sm leading-relaxed text-muted">{r.text}</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="grid h-11 w-11 place-items-center rounded-full bg-navy font-bold text-gold-2">{r.name.charAt(0)}</span>
+                <span>
+                  <span class="block text-sm font-bold text-navy">{r.name}</span>
+                  <span class="block text-xs text-muted">{r.role}{r.source ? ` · ${r.source}` : ""}</span>
+                </span>
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+
+      <div class="mt-8 flex items-center justify-center gap-5" data-controls>
+        <button type="button" data-prev class="rv-btn" aria-label="Previous review">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div class="flex items-center gap-2" data-dots></div>
+        <button type="button" data-next class="rv-btn" aria-label="Next review">
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="rv-progress mx-auto mt-6" aria-hidden="true"><span data-bar></span></div>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .rv-viewport { overflow: hidden; padding: 12px 4px 20px; margin: -12px -4px -20px; }
+  .rv-track { display: flex; gap: 24px; transition: transform .8s cubic-bezier(.22, 1, .36, 1); will-change: transform; touch-action: pan-y; }
+  .rv-slide { flex: 0 0 100%; transition: transform .4s ease; }
+  .rv-slide:hover { transform: translateY(-6px); }
+  .rv-quote { font-size: 1.75rem; color: rgba(230, 195, 92, .55); }
+
+  .rv-btn {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px;
+    border: 1px solid rgba(16, 32, 66, .2); background: #fff; color: #102042;
+    transition: background-color .3s ease, color .3s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .rv-btn:hover { background: #102042; color: #f3dc92; transform: scale(1.1); }
+  .rv-btn:active { transform: scale(.95); }
+
+  .rv-dot { height: 8px; width: 8px; border-radius: 9999px; background: rgba(16, 32, 66, .2); transition: width .4s ease, background-color .3s ease; }
+  .rv-dot.is-active { width: 28px; background: #e6c35c; }
+
+  .rv-progress { height: 3px; width: 140px; border-radius: 3px; background: rgba(16, 32, 66, .1); overflow: hidden; }
+  .rv-progress span { display: block; height: 100%; width: 100%; background: #e6c35c; transform: scaleX(0); transform-origin: left; }
+  .rv-progress span.run { animation: rv-fill var(--rv-delay, 5000ms) linear forwards; }
+  @keyframes rv-fill { to { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv-track, .rv-slide, .rv-btn, .rv-dot { transition: none !important; }
+    .rv-progress span.run { animation: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector("[data-carousel]");
+  if (root) {
+    const viewport = root.querySelector("[data-viewport]");
+    const track = root.querySelector("[data-track]");
+    const originals = [...track.children];
+    const n = originals.length;
+    const prevBtn = root.querySelector("[data-prev]");
+    const nextBtn = root.querySelector("[data-next]");
+    const dotsWrap = root.querySelector("[data-dots]");
+    const controls = root.querySelector("[data-controls]");
+    const bar = root.querySelector("[data-bar]");
+
+    const GAP = 24;
+    const DELAY = 5000;
+    const SLIDE_MS = 800;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let index = 0, perView = 1, slideW = 0, offset = 0;
+    let canLoop = false, animating = false;
+    let timer = null, fallback = null;
+    let hovering = false, kbFocus = false, visible = true;
+
+    const getPer = () => (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+    const realIndex = () => ((index % n) + n) % n;
+
+    function place(i, animate) {
+      track.style.transition = animate && !reduce ? "" : "none";
+      track.style.transform = `translateX(${-(i + offset) * (slideW + GAP)}px)`;
+      [...dotsWrap.children].forEach((d, k) => d.classList.toggle("is-active", k === ((i % n) + n) % n));
+      if (!animate) void track.offsetWidth; // flush so the next animated move starts cleanly
+    }
+
+    function finish() {
+      if (!animating) return;
+      animating = false;
+      clearTimeout(fallback);
+      if (index >= n) { index -= n; place(index, false); }
+    }
+
+    function step(dir) {
+      if (!canLoop || animating) return;
+      if (dir < 0 && index === 0) { index = n; place(index, false); }
+      animating = true;
+      index += dir;
+      place(index, true);
+      fallback = setTimeout(finish, reduce ? 0 : SLIDE_MS + 100);
+    }
+
+    function goTo(i) {
+      if (!canLoop || animating || i === realIndex()) return;
+      animating = true;
+      index = i;
+      place(index, true);
+      fallback = setTimeout(finish, reduce ? 0 : SLIDE_MS + 100);
+    }
+
+    track.addEventListener("transitionend", (e) => { if (e.target === track) finish(); });
+
+    function buildDots() {
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "rv-dot";
+        d.setAttribute("aria-label", `Go to review ${i + 1}`);
+        d.addEventListener("click", () => { goTo(i); schedule(); });
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function layout() {
+      clearTimeout(fallback);
+      animating = false;
+      perView = getPer();
+      canLoop = n > perView;
+      track.querySelectorAll("[data-clone]").forEach((c) => c.remove());
+
+      slideW = (viewport.clientWidth - GAP * (perView - 1)) / perView;
+      originals.forEach((s) => (s.style.flex = `0 0 ${slideW}px`));
+
+      offset = 0;
+      if (canLoop) {
+        const mk = (s) => {
+          const c = s.cloneNode(true);
+          c.setAttribute("data-clone", "");
+          c.setAttribute("aria-hidden", "true");
+          return c;
+        };
+        track.prepend(...originals.slice(-perView).map(mk));
+        track.append(...originals.slice(0, perView).map(mk));
+        offset = perView;
+      }
+
+      controls.style.display = canLoop ? "" : "none";
+      index = canLoop ? realIndex() : 0;
+      buildDots();
+      place(index, false);
+    }
+
+    function runBar() {
+      if (!bar) return;
+      bar.classList.remove("run");
+      void bar.offsetWidth;
+      bar.style.setProperty("--rv-delay", `${DELAY}ms`);
+      bar.classList.add("run");
+    }
+
+    function stop() {
+      clearTimeout(timer);
+      bar?.classList.remove("run");
+    }
+
+    function schedule() {
+      stop();
+      if (!canLoop || hovering || kbFocus || !visible || document.hidden) return;
+      runBar();
+      timer = setTimeout(() => { step(1); schedule(); }, DELAY);
+    }
+
+    nextBtn.addEventListener("click", () => { step(1); schedule(); });
+    prevBtn.addEventListener("click", () => { step(-1); schedule(); });
+
+    // Pause on mouse hover only (not on touch, not after a mouse click)
+    root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; stop(); } });
+    root.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; schedule(); } });
+
+    // Pause only for real keyboard focus
+    root.addEventListener("focusin", (e) => { kbFocus = e.target.matches(":focus-visible"); if (kbFocus) stop(); });
+    root.addEventListener("focusout", () => { kbFocus = false; schedule(); });
+
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { step(1); schedule(); }
+      if (e.key === "ArrowLeft") { step(-1); schedule(); }
+    });
+
+    document.addEventListener("visibilitychange", schedule);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        schedule();
+      }, { threshold: 0.2 }).observe(root);
+    }
+
+    // Swipe / drag
+    let startX = 0, dragging = false;
+    viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; dragging = true; });
+    window.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 50) { step(dx < 0 ? 1 : -1); schedule(); }
+    });
+
+    let rz;
+    window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); schedule(); }, 120); });
+
+    layout();
+    schedule();
+  }
+</script>

@@ -1,0 +1,165 @@
+---
+import { site } from "../config/site.js";
+
+const strategies = [
+  {
+    icon: "fa-solid fa-scale-balanced",
+    title: "Paying yourself the smart way",
+    text: "Explore how the mix of salary and dividends can fit your personal income needs and long-term goals."
+  },
+  {
+    icon: "fa-solid fa-vault",
+    title: "Using money left in the corporation",
+    text: "Look at options for investing retained earnings inside your company instead of leaving them idle."
+  },
+  {
+    icon: "fa-solid fa-shield-halved",
+    title: "Protecting the business and your family",
+    text: "Consider key-person, business-loan and shareholder protection, and how it may be structured through the company."
+  },
+  {
+    icon: "fa-solid fa-flag-checkered",
+    title: "Retirement and exit planning",
+    text: "Plan how you'll take money out of the business, and what happens when you step back or sell."
+  }
+];
+
+const partners = [
+  {
+    icon: "fa-solid fa-house-chimney",
+    title: "Mortgage Brokers",
+    text: "I help your clients protect their mortgage and plan around it, while you stay their broker."
+  },
+  {
+    icon: "fa-solid fa-calculator",
+    title: "CPAs & Accountants",
+    text: "You lead on tax. I support it with planning and protection, and you keep the client relationship."
+  },
+  {
+    icon: "fa-solid fa-scale-unbalanced",
+    title: "Lawyers & Notaries",
+    text: "Your legal documents and the financial plan work best matched. I coordinate insurance and beneficiaries."
+  },
+  {
+    icon: "fa-solid fa-key",
+    title: "Realtors",
+    text: "I help first-time buyers plan their down payment and protect their new home."
+  },
+  {
+    icon: "fa-solid fa-briefcase",
+    title: "HR Teams & Employers",
+    text: "Plain-language money education sessions for your team on saving, protection and planning."
+  },
+  {
+    icon: "fa-solid fa-compass",
+    title: "Business Coaches",
+    text: "Your clients are growing businesses. I handle the financial planning so you can focus on growth."
+  }
+];
+---
+
+<section id="partners" class="section-pad bg-white">
+  <div class="container-site">
+
+    <!-- Part 1: incorporated business owners -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow text-gold">For Incorporated Business Owners</p>
+      <h2 class="mt-4 text-navy">Your business and your personal plan, working as one</h2>
+      <p class="mt-5 text-muted">
+        If you own a corporation, the money you keep in it and the way you take it out can make a real difference.
+        Here are the areas we can look at together, alongside your accountant.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {strategies.map((s, i) =>
+        <article class="ptn-reveal rounded-2xl border border-line bg-cream p-6 transition hover:-translate-y-1 hover:border-gold" style={`--i:${i}`}>
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy text-lg text-gold-2">
+            <i class={s.icon} aria-hidden="true"></i>
+          </span>
+          <h3 class="mt-5 text-lg text-navy">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+        </article>
+      )}
+    </div>
+
+    <!-- Part 2: professional partnerships -->
+    <div id="collaborations" class="mx-auto mt-24 max-w-2xl text-center">
+      <p class="eyebrow text-gold">Professional Partnerships</p>
+      <h2 class="mt-4 text-navy">Better outcomes through <em class="font-semibold text-gold">collaboration</em></h2>
+      <p class="mt-5 text-muted">
+        I work alongside other professionals so clients get the full picture, not just one piece of it. Let's build something together.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {partners.map((p, i) =>
+        <article class="ptn-reveal ptn-card relative flex flex-col overflow-hidden rounded-2xl border border-line bg-cream p-6 card-shadow" style={`--i:${i}`}>
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy text-lg text-gold-2">
+            <i class={p.icon} aria-hidden="true"></i>
+          </span>
+          <h3 class="mt-4 text-xl text-navy">{p.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+
+          <a
+            href={site.booking.url}
+            target="_blank"
+            rel="noopener"
+            class="ptn-link mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy"
+          >
+            Let's partner <i class="fa-solid fa-arrow-right ptn-arrow" aria-hidden="true"></i>
+          </a>
+          <span class="ptn-bar" aria-hidden="true"></span>
+        </article>
+      )}
+    </div>
+
+    <p class="mx-auto mt-10 max-w-2xl text-center text-xs text-muted">
+      General information only, not tax, legal or investment advice. Strategies depend on your situation, so we work alongside your accountant and other advisors.
+    </p>
+  </div>
+</section>
+
+<style>
+  .ptn-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .3s ease; }
+  .ptn-card:hover { transform: translateY(-6px); border-color: #C9A24A; box-shadow: 0 24px 50px -20px rgba(15,31,61,.35); }
+
+  .ptn-arrow { transition: transform .3s ease; }
+  .ptn-link:hover .ptn-arrow { transform: translateX(5px); }
+
+  .ptn-bar {
+    position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+    background: linear-gradient(90deg, #C9A24A, #E3C878);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
+  }
+  .ptn-card:hover .ptn-bar { transform: scaleX(1); }
+
+  /* Scroll reveal: only active once JS has run, so nothing stays hidden */
+  #partners.ptn-ready .ptn-reveal { opacity: 0; transform: translateY(26px); }
+  #partners.ptn-ready .ptn-reveal.is-visible {
+    opacity: 1; transform: none;
+    transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1);
+    transition-delay: calc(var(--i) * 80ms);
+  }
+  #partners.ptn-ready .ptn-card.is-visible:hover { transition-delay: 0s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ptn-card, .ptn-arrow, .ptn-bar { transition: none !important; }
+    #partners.ptn-ready .ptn-reveal { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const sec = document.querySelector("#partners");
+  const items = document.querySelectorAll("#partners .ptn-reveal");
+  if (sec && items.length && "IntersectionObserver" in window) {
+    sec.classList.add("ptn-ready");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((c) => io.observe(c));
+  }
+</script>
