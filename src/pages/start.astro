@@ -1,0 +1,195 @@
+---
+import Base from "../layouts/Base.astro";
+import LandingForm from "../components/LandingForm.astro";
+import { site } from "../config/site.js";
+
+const year = new Date().getFullYear();
+
+const checklistPoints = [
+  "A simple place to organise your financial questions",
+  "Prompts to help you think about what matters next",
+  "A practical starting point for a conversation",
+];
+
+// PLACEHOLDER: confirm each person has given written consent, and that Experior's rules allow testimonials
+const testimonials = [
+  {
+    quote: "Navjeet explained RESPs and our TFSA in plain language, and for the first time we felt like we had a plan for our kids instead of just hoping. No pressure at all.",
+    name: "Priya S.",
+    role: "Family in Surrey, BC",
+  },
+  {
+    quote: "I'd been leaving money sitting in my corporation with no idea what to do with it. She walked me through my options and worked alongside my accountant. Really clear and patient.",
+    name: "Jason M.",
+    role: "Business owner, Langley",
+  },
+];
+
+const stats = [
+  [site.stats.followers, "Instagram community"],
+  [site.stats.families, "Families helped"],
+  [site.stats.businessOwners, "Business owners helped"],
+];
+---
+
+<Base
+  title="Free Money Clarity Checklist | Navjeet Kaur Phagura"
+  description="Get the free Money Clarity Checklist from Navjeet Kaur Phagura, then book a free 45-minute review. Clear, simple money guidance for families and business owners in Canada."
+  canonical={`${site.websiteUrl}/start`}
+  faq={[]}
+  noindex
+>
+  <!-- Header: logo only, no menu -->
+  <header class="bg-navy">
+    <div class="container-site flex h-16 items-center">
+      <span class="serif text-2xl font-bold text-white">
+        Navjeet <span class="text-gold">Kaur</span> Phagura
+      </span>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero + form -->
+    <section id="top" class="bg-navy bg-[radial-gradient(ellipse_at_top_right,#1A2F57,transparent_60%)] text-white">
+      <div class="container-site grid items-start gap-8 pb-12 pt-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pb-16 lg:pt-12">
+
+        <div>
+          <p class="eyebrow text-gold-2">A free resource</p>
+          <h1 class="mt-3 text-white">
+            Get <em class="text-gold-2">clarity</em> on your next money move.
+          </h1>
+          <p class="mt-4 max-w-xl text-lg text-white/80">
+            Download the free Money Clarity Checklist. Clear, simple guidance for families and business owners, with no pressure.
+          </p>
+
+          <ul class="mt-5 space-y-2 text-white/90">
+            {checklistPoints.map((point) => (
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check mt-1 text-gold" aria-hidden="true"></i>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-7 flex items-center gap-4">
+            <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-gold bg-navy-2">
+              <img
+                src={site.headshot}
+                alt="Navjeet Kaur Phagura, financial consultant"
+                width="56"
+                height="56"
+                fetchpriority="high"
+                class="h-full w-full object-cover object-top"
+                onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')"
+              />
+              <span class="serif absolute inset-0 hidden items-center justify-center text-base font-bold text-gold-2">NKP</span>
+            </div>
+            <div>
+              <p class="font-semibold text-white">{site.name}</p>
+              <p class="text-sm text-white/70">Financial Consultant · {site.firm}</p>
+            </div>
+          </div>
+        </div>
+
+        <LandingForm />
+      </div>
+    </section>
+    <div class="bg-navy" aria-hidden="true"><div class="h-8 rounded-t-[50%] bg-cream"></div></div>
+
+    <!-- Stats -->
+    <section class="pb-10 pt-4" aria-label="Community and results">
+      <div class="container-site grid grid-cols-3 gap-4 text-center">
+        {stats.map(([number, label]) => (
+          <div>
+            <p class="serif text-3xl font-bold text-navy sm:text-5xl">{number}</p>
+            <p class="mt-1 text-xs font-semibold text-ink sm:text-base">{label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="pb-14 lg:pb-20">
+      <div class="container-site grid gap-6 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <figure class="card-shadow flex flex-col rounded-2xl border border-line bg-white p-6">
+            <blockquote class="flex-1 text-ink">“{t.quote}”</blockquote>
+            <figcaption class="mt-4">
+              <p class="font-semibold text-navy">{t.name}</p>
+              <p class="text-sm text-muted">{t.role}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- Short about + booking -->
+    <section class="bg-navy py-14 text-white lg:py-20">
+      <div class="container-site grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-10">
+        <img
+          src={site.headshot2}
+          alt="Navjeet Kaur Phagura, financial consultant"
+          width="160"
+          height="160"
+          loading="lazy"
+          class="mx-auto h-36 w-36 rounded-full border-2 border-gold object-cover object-top md:h-40 md:w-40"
+        />
+        <div class="text-center md:text-left">
+          <h2 class="text-white" style="font-size:clamp(1.8rem,3.5vw,2.4rem)">Hi, I'm Navjeet</h2>
+          <p class="mt-3 text-white/85">
+            I help families and business owners make confident money decisions, from protecting the people they love to planning for what comes next. Prefer to talk it through? Book a free, no-pressure conversation.
+          </p>
+          <p class="serif mt-3 text-xl text-gold-2">{site.motto}</p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row md:justify-start sm:justify-center">
+            <a class="btn btn-primary" href={site.booking.url} target="_blank" rel="noopener">
+              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+              Book your free 45-minute review
+            </a>
+            <a class="btn btn-outline text-white" href="#top">
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+              Get the free checklist
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-2 text-white">
+    <div class="container-site py-10">
+      <div class="grid gap-8 md:grid-cols-2">
+        <div>
+          <p class="serif text-2xl font-bold">Navjeet <span class="text-gold">Kaur</span> Phagura</p>
+          <p class="mt-1 text-gold-2">{site.tagline}</p>
+          <p class="mt-3 text-sm text-white/70">{site.firm}<br />{site.location}</p>
+          <a class="btn btn-outline mt-5 text-white" href={site.websiteUrl}>
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            Visit my full website
+          </a>
+        </div>
+        <ul class="space-y-3 text-white/85">
+          <li><a class="hover:text-gold-2" href={`mailto:${site.email}`}><i class="fa-solid fa-envelope mr-2 text-gold" aria-hidden="true"></i>{site.email}</a></li>
+          <li><a class="hover:text-gold-2" href={site.phoneHref}><i class="fa-solid fa-phone mr-2 text-gold" aria-hidden="true"></i>{site.phone}</a></li>
+          <li><a class="hover:text-gold-2" href={site.instagram.url} target="_blank" rel="noopener"><i class="fa-brands fa-instagram mr-2 text-gold" aria-hidden="true"></i>{site.instagram.handle}</a></li>
+          <li><a class="hover:text-gold-2" href={site.linkedin.url} target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in mr-2 text-gold" aria-hidden="true"></i>LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="mt-8 space-y-4 border-t border-white/15 pt-6 text-xs text-white/65">
+        <!-- PLACEHOLDER: licensing and affiliation statement required by Experior Financial Group Inc. -->
+        <p>
+          <strong class="text-white/85">Important information.</strong>
+          The information on this website is for general educational purposes only and is not personalized financial, tax, legal or investment advice. Speak with a licensed professional about your situation.
+        </p>
+        <!-- PLACEHOLDER: confirm privacy wording with compliance -->
+        <p>
+          <strong class="text-white/85">Privacy.</strong>
+          We collect your name, email, phone number and area of interest only to send what you asked for and to follow up about a free review. We do not sell your information. To access or delete your information, or to unsubscribe, email {site.email}.
+        </p>
+        <p>© {year} {site.name}. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</Base>

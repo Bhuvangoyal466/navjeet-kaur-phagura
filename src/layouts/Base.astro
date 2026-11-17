@@ -1,15 +1,23 @@
 ---
 import "../styles/global.css";
 import { site, faqItems } from "../config/site.js";
-const title = "Navjeet Kaur Phagura | Financial Consultant | Beyond The Finance";
-const description = "Navjeet Kaur Phagura helps families and business owners in Canada build and protect their wealth. Get the free Money Clarity Checklist and book a free 45-minute review.";
+
+const {
+  title = "Navjeet Kaur Phagura | Financial Consultant | Beyond The Finance",
+  description = "Navjeet Kaur Phagura helps families and business owners in Canada build and protect their wealth. Get the free Money Clarity Checklist and book a free 45-minute review.",
+  canonical = site.siteUrl,
+  ogImage = `${site.siteUrl}/og-image.jpg`,
+  faq = faqItems,
+  noindex = false,
+} = Astro.props;
+
 const person = {
   "@context":"https://schema.org","@type":"Person","name":site.name,"jobTitle":"Financial Consultant",
   "worksFor":{"@type":"Organization","name":site.firm},"email":site.email,"telephone":site.phone,
   "sameAs":[site.instagram.url,site.linkedin.url],
   "address":{"@type":"PostalAddress","addressLocality":"Langley","addressRegion":"BC","addressCountry":"CA"}
 };
-const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqItems.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -19,20 +27,21 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity
   <meta name="generator" content={Astro.generator} />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={site.siteUrl} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
   <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" /><meta property="og:title" content={title} />
-  <meta property="og:description" content={description} /><meta property="og:url" content={site.siteUrl} />
-  <meta property="og:image" content={`${site.siteUrl}/og-image.jpg`} />
+  <meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} /><meta name="twitter:image" content={`${site.siteUrl}/og-image.jpg`} />
+  <meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
   <meta name="theme-color" content="#0F1F3D" />
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    {faq.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
