@@ -37,14 +37,14 @@ import { site } from "../config/site.js";
       </div>
     </div>
 
-    <div class="grid gap-6 border-b border-white/15 py-8 text-xs leading-relaxed text-white/55 md:grid-cols-2 md:text-left">
+       <div class="grid gap-6 border-b border-white/15 py-8 text-xs leading-relaxed text-white/55 md:grid-cols-2 md:text-left">
       <div>
-        <p class="mb-2 font-bold text-white/75">Important information</p>
-        <p>The information on this website is for general educational purposes only and is not personalized financial, tax, legal or investment advice. Speak with a licensed professional about your situation. </p>
+        <p class="mb-2 font-bold text-white/75">About Navjeet</p>
+        <p>Navjeet Kaur Phagura is a Financial Consultant with {site.firm}, helping families and business owners across Canada and the USA turn money questions into clear, practical plans. Having guided {site.stats.families} families and {site.stats.businessOwners} business owners, she starts with your goals and builds everything around your life, your security and your peace of mind.</p>
       </div>
       <div>
-        <p class="mb-2 font-bold text-white/75">Privacy</p>
-        <p>We collect your name, email, phone number and area of interest only to send what you asked for and to follow up about a free review. We do not sell your information. To access or delete your information, or to unsubscribe, email {site.email}. </p>
+        <p class="mb-2 font-bold text-white/75">Your privacy</p>
+        <p>Your details are used only to send what you asked for and to follow up about your free review, and they are never sold. To access, delete or unsubscribe, email <a class="underline hover:text-gold-2" href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </div>
     </div>
 
