@@ -1,44 +1,56 @@
 ---
 import "../styles/global.css";
 import { site, faqItems } from "../config/site.js";
+import { resolveSeoSettings, pageSeo, buildStructuredData, safeJsonLd } from "../config/seo.js";
 
 const {
   title = "Navjeet Kaur Phagura | Financial Consultant | Beyond The Finance",
-  description = "Navjeet Kaur Phagura helps families and business owners in Canada build and protect their wealth. Get the free Money Clarity Checklist and book a free 45-minute review.",
-  canonical = site.siteUrl,
-  ogImage = `${site.siteUrl}/og-image.jpg`,
+  description = "Start a clear, no-pressure conversation about your family's or business's financial priorities with Navjeet Kaur Phagura.",
   faq = faqItems,
   noindex = false,
   pageKind = "main",
 } = Astro.props;
-
-const person = {
-  "@context":"https://schema.org","@type":"Person","name":site.name,"jobTitle":"Financial Consultant",
-  "worksFor":{"@type":"Organization","name":site.firm},"email":site.email,"telephone":site.phone,
-  "sameAs":[site.instagram.url,site.linkedin.url],
-  "address":{"@type":"PostalAddress","addressLocality":"Langley","addressRegion":"BC","addressCountry":"CA"}
-};
-const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
+const settings = resolveSeoSettings({
+  siteUrl: import.meta.env.PUBLIC_SITE_URL,
+  enableIndexing: import.meta.env.PUBLIC_ENABLE_INDEXING,
+  deploymentEnvironment: process.env.VERCEL_ENV,
+  development: import.meta.env.DEV,
+});
+const seo = pageSeo(settings, pageKind === "landing" ? "/start/" : "/", { noindex });
+const schema = buildStructuredData({ settings, seo, title, description, site, faq });
 ---
 <!doctype html>
 <html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="generator" content={Astro.generator} />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={seo.robots} />
+  {seo.canonical && <link rel="canonical" href={seo.canonical} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta property="og:type" content="website" /><meta property="og:title" content={title} />
-  <meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-  <meta property="og:image" content={ogImage} />
-  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.brand} />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {seo.canonical && <meta property="og:url" content={seo.canonical} />}
+  {seo.image && <>
+    <meta property="og:image" content={seo.image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Beyond The Finance — Navjeet Kaur Phagura, Clarity Beyond Numbers" />
+  </>}
+  <meta name="twitter:card" content={seo.image ? "summary_large_image" : "summary"} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  {seo.image && <>
+    <meta name="twitter:image" content={seo.image} />
+    <meta name="twitter:image:alt" content="Beyond The Finance — Navjeet Kaur Phagura, Clarity Beyond Numbers" />
+  </>}
   <meta name="theme-color" content="#12233F" />
-  <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    {faq.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  {schema && <script type="application/ld+json" set:html={safeJsonLd(schema)} />}
 </head>
 <body class={pageKind === "main" ? "main-site" : "landing-site"}>
   <a class="skip-link" href="#main">Skip to content</a>

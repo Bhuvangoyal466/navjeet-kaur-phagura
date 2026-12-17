@@ -279,3 +279,25 @@ and reveal scripts remain page-specific, with no GSAP/Lenis runtime dependencies
 
 Local comparisons measure generated file sizes, not live Core Web Vitals.
 Run `npm run build && npm run verify:build` to verify local built assets.
+
+
+### Technical SEO and launch guard
+
+The pre-launch default is deliberately non-indexable: both routes include
+`noindex, follow` and no placeholder canonical or sitemap is published.
+The final domain is not assumed. At launch, set `PUBLIC_SITE_URL` to the actual
+HTTPS origin (without a path), and enable `PUBLIC_ENABLE_INDEXING=true` only
+for the approved Production environment. Preview stays noindex even if the flag
+is accidentally enabled. The campaign route `/start/` always remains noindex;
+only the homepage enters the production sitemap.
+
+The build produces robots.txt, consistent canonical URLs, Open Graph and
+Twitter metadata, a branded 1200×630 social image using the owner's existing
+portrait, and linked Person/WebSite/WebPage/FAQ schema based on visible content.
+No review ratings or unverified local business claims are encoded in schema.
+FAQ markup is semantic, not a guarantee of a Google rich result. Robots allows
+crawling so search engines can read the HTML noindex directive. Do not rely on
+noindex to protect private content; use private preview access if required.
+
+At final setup verify the actual domain, live robots and sitemap, social image,
+indexing and Search Console. No deployment was made during this work.

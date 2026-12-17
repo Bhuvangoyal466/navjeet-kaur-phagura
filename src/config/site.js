@@ -13,7 +13,6 @@ export const site = {
         url: "https://www.instagram.com/beyondthefinance/",
         handle: "@beyondthefinance",
     },
-    websiteUrl: "https://navjeet-kaur-phagura.vercel.app", // PLACEHOLDER: swap for the production domain
     linkedin: { url: "https://ca.linkedin.com/in/nav333" },
     booking: {
         url: "https://calendly.com/nphaguraexperior/45minutes",
@@ -23,7 +22,6 @@ export const site = {
         url: "/files/money-clarity-checklist.pdf",
         label: "Get the free Money Clarity Checklist",
     }, // PLACEHOLDER: replace PDF
-    siteUrl: "https://PLACEHOLDER-DOMAIN.com", // PLACEHOLDER: replace with production domain
     metaPixelId: "", // Optional; no tracking script loads unless an ID is supplied.
     analyticsId: "", // Optional; no tracking script loads unless an ID is supplied.
     enableSmoothScroll: false,

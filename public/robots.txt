@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://PLACEHOLDER-DOMAIN.com/sitemap-index.xml

@@ -12,7 +12,7 @@ Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first or
 - [x] Reusable lead form, mandatory field validation, optional Calendly booking, honest email follow-up copy (locally verified; PR #4 merged).
 - [x] Remove invented public reviews, support explicitly approved authentic reviews and honest fallback content (PR #5 implementation).
 - [x] Optimize photos, fonts, icons and page-specific scripts (locally verified; PR #6).
-- [ ] Advanced technical SEO: canonical, sitemap, robots, share metadata, structured data and index policy.
+- [x] Advanced technical SEO: canonical, sitemap, robots, share metadata, structured data and index policy (locally verified in development, preview and production configurations; PR #7).
 - [ ] Full build and responsive interaction checks on both routes.
 
 ## Final deployment and configuration — deliberately deferred
@@ -24,7 +24,7 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - [ ] Create/connect the Vercel project to the repository; review Astro build command, output directory and production branch settings.
 - [ ] Configure `PUBLIC_WEB3FORMS_ACCESS_KEY` in Vercel Preview and Production (actual identifier from the owner's account, never committed). Check spam/abuse controls and use a renewed identifier if needed.
 - [ ] Configure local environment for owner-approved integration testing; use `.env.example` without committing real values.
-- [ ] Confirm actual production URL/domain; update canonical, sitemap, robots and share metadata with the final domain.
+- [ ] Confirm actual production URL/domain. Set `PUBLIC_SITE_URL` to its HTTPS origin; verify canonical, sitemap, robots and share metadata. Keep `PUBLIC_ENABLE_INDEXING=false` in Preview; set it to true in Production only after launch approval.
 - [ ] Verify DNS, HTTPS, redirects and preview versus production indexing behavior.
 
 ### Form delivery and booking
@@ -38,6 +38,7 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 
 - [ ] Owner confirms authorized service areas, professional title/affiliation and permissible claims; verify all displayed community and client numbers.
 - [ ] Keep the fallback testimonials section unless authentic reviews, owner/firm approval and written client permissions are available. Check any supplied ratings and attribution.
+- [ ] Owner approves the branded 1200×630 social preview image. Verify absolute Open Graph/Twitter image URLs in live sharing tools.
 - [ ] Review both pages in a real browser on desktop and mobile; keyboard/screen reader navigation, reduced motion, form states, links, image sizing, and no horizontal overflow. Earlier local Chromium could not launch; mocked tests do not replace this check.
 - [ ] Run clean install, all tests, production build and final preview smoke tests. Check SEO metadata, performance, broken links and asset loading.
 - [ ] Obtain owner approval for production deployment and verify live site and form delivery.
@@ -50,5 +51,6 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - PR #3: corrective navigation milestone — merged to master.
 - PR #4: reusable lead forms and honest delivery states — merged to master; live provider and delivery checks deferred to final launch.
 - PR #5: verified-review readiness and non-testimonial fallback — merged to master.
-- PR #6: local fonts, Astro image optimization and build-time icons — performance milestone.
+- PR #6: local fonts, Astro image optimization and build-time icons — merged to master.
+- PR #7: production-domain SEO policy, metadata and social preview — SEO milestone.
 - Subsequent PRs target the latest master and are opened one at a time.
