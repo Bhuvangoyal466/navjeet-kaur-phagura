@@ -9,6 +9,7 @@ const {
   ogImage = `${site.siteUrl}/og-image.jpg`,
   faq = faqItems,
   noindex = false,
+  pageKind = "main",
 } = Astro.props;
 
 const person = {
@@ -43,13 +44,11 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
     {faq.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 </head>
-<body>
+<body class={pageKind === "main" ? "main-site" : "landing-site"}>
   <a class="skip-link" href="#main">Skip to content</a>
   <slot />
   <script>
     import "../scripts/form.js";
-    import "../scripts/animations.js";
-    import "../scripts/smooth-scroll.js";
     import "../scripts/analytics.js";
   </script>
 </body>

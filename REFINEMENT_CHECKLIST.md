@@ -7,7 +7,7 @@ Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first or
 - [x] Apply approved Royal Blue & Antique Gold palette (#12233F, #315B82, #C39B4A, #E4CF9C, #F7F5EF); accessible darker gold for small text.
 - [x] Refine editorial typography, hero, cards, responsive statistics and consistent token usage.
 - [x] Reorder homepage around the visitor journey, retaining the existing sections.
-- [ ] Navigation, accessibility and unified scroll effects.
+- [x] Navigation, accessibility and unified scroll effects.
 - [ ] Reusable lead form, mandatory field validation, Calendly booking, honest email follow-up copy.
 - [ ] Remove invented public reviews, support owner-approved authentic reviews and fallback content.
 - [ ] Optimize photos, fonts, icons and page-specific scripts.
@@ -19,4 +19,5 @@ Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first or
 
 ## Review
 - PR 1: design system and homepage layout (this branch).
+- PR 2: desktop and mobile navigation, native scrolling and lightweight reveals (local implementation).
 - Subsequent PRs will use separate branches to isolate each milestone.
