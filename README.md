@@ -265,3 +265,17 @@ Code merges into master are development milestones, not authorization to launch.
 Vercel project setup, environment configuration and live testing are intentionally
 deferred. See [the refinement and launch tracker](REFINEMENT_CHECKLIST.md) for
 the complete final deployment checklist.
+
+
+### Performance and assets
+
+The original headshots are preserved in `src/assets/`. Astro generates WebP
+variants during the static build: responsive widths for the home portraits and
+smaller images for avatars; below-fold portraits load lazily. The approved
+Inter and Cormorant Garamond typefaces are hosted locally using WOFF2. The
+existing icon glyphs are rendered as inline SVG at build time, so remote Google
+Fonts and Font Awesome CDN stylesheets are no longer needed. Homepage navigation
+and reveal scripts remain page-specific, with no GSAP/Lenis runtime dependencies.
+
+Local comparisons measure generated file sizes, not live Core Web Vitals.
+Run `npm run build && npm run verify:build` to verify local built assets.

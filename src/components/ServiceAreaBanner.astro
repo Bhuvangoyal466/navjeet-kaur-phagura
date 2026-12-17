@@ -1,9 +1,10 @@
 ---
+import Icon from "./Icon.astro";
 const areas = ["Ontario", "British Columbia", "Alberta", "Manitoba", "Saskatchewan", "Nova Scotia", "And more"];
 ---
 <section id="service-areas" class="service-areas bg-navy text-white" aria-label="Service areas">
   <div class="service-area-track" tabindex="0" aria-label="Service areas, scroll to see all">
-    <span class="inline-flex items-center gap-2 font-semibold text-gold-2"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i>Serving clients across Canada &amp; the USA</span>
+    <span class="inline-flex items-center gap-2 font-semibold text-gold-2"><Icon class="fa-solid fa-earth-americas" aria-hidden="true" />Serving clients across Canada &amp; the USA</span>
     {areas.map(area => <span class="area-item"><span class="area-dot" aria-hidden="true"></span>{area}</span>)}
   </div>
 </section>

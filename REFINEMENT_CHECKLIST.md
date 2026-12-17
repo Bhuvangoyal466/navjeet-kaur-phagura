@@ -11,7 +11,7 @@ Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first or
 - [x] Navigation, accessibility and unified scroll effects.
 - [x] Reusable lead form, mandatory field validation, optional Calendly booking, honest email follow-up copy (locally verified; PR #4 merged).
 - [x] Remove invented public reviews, support explicitly approved authentic reviews and honest fallback content (PR #5 implementation).
-- [ ] Optimize photos, fonts, icons and page-specific scripts.
+- [x] Optimize photos, fonts, icons and page-specific scripts (locally verified; PR #6).
 - [ ] Advanced technical SEO: canonical, sitemap, robots, share metadata, structured data and index policy.
 - [ ] Full build and responsive interaction checks on both routes.
 
@@ -49,5 +49,6 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - PR #2: navigation — merged to the original design feature branch.
 - PR #3: corrective navigation milestone — merged to master.
 - PR #4: reusable lead forms and honest delivery states — merged to master; live provider and delivery checks deferred to final launch.
-- PR #5: verified-review readiness and non-testimonial fallback — review branch.
+- PR #5: verified-review readiness and non-testimonial fallback — merged to master.
+- PR #6: local fonts, Astro image optimization and build-time icons — performance milestone.
 - Subsequent PRs target the latest master and are opened one at a time.

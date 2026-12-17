@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/navneet.jpeg";
+import Icon from "./Icon.astro";
 import { site } from "../config/site.js";
 const links = [
   { href: "#top", label: "Home", icon: "fa-solid fa-house-chimney" },
@@ -21,16 +24,16 @@ const contacts = [
   <div class="side-progress" aria-hidden="true"></div>
   <div class="side-inner">
     <a href="#top" class="side-brand" aria-label={site.name}>
-      <img src={site.headshot} alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded-xl object-cover object-top"/>
+      <Image src={portrait} format="webp" quality={75} decoding="async" alt="" width={96} height={126} class="h-12 w-12 shrink-0 rounded-xl object-cover object-top"/>
       <span class="side-label serif text-xl font-bold">Navjeet <span class="text-gold-2">Kaur</span> Phagura</span>
     </a>
     <button id="rail-toggle" type="button" class="side-link rail-toggle" aria-label="Expand navigation" aria-controls="side-links" aria-expanded="false">
-      <span class="side-icon"><i class="fa-solid fa-bars" aria-hidden="true"></i></span><span class="side-label">Pin navigation</span>
+      <span class="side-icon"><Icon class="fa-solid fa-bars" aria-hidden="true" /></span><span class="side-label">Pin navigation</span>
     </button>
     <nav id="side-links" class="side-links" aria-label="Sections">
       {links.map(link => (
         <a href={link.href} data-nav-link class="side-link" aria-label={link.label}>
-          <span class="side-icon"><i class={link.icon} aria-hidden="true"></i></span>
+          <span class="side-icon"><Icon class={link.icon} aria-hidden="true" /></span>
           <span class="side-label">{link.label}</span>
         </a>
       ))}
@@ -40,12 +43,12 @@ const contacts = [
       <div class="side-contacts">
         {contacts.map(c => (
           <a class="side-link" href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined} aria-label={c.label}>
-            <span class="side-icon"><i class={c.icon} aria-hidden="true"></i></span><span class="side-label">{c.label}</span>
+            <span class="side-icon"><Icon class={c.icon} aria-hidden="true" /></span><span class="side-label">{c.label}</span>
           </a>
         ))}
       </div>
       <a href={site.booking.url} class="side-link side-book" target="_blank" rel="noopener noreferrer" aria-label={site.booking.label}>
-        <span class="side-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="side-label font-bold">{site.booking.label}</span>
+        <span class="side-icon"><Icon class="fa-solid fa-calendar-check" aria-hidden="true" /></span><span class="side-label font-bold">{site.booking.label}</span>
       </a>
     </div>
   </div>
@@ -54,21 +57,21 @@ const contacts = [
   <div class="container-site flex min-h-[72px] items-center justify-between gap-3">
     <a href="#top" class="serif text-xl font-bold" aria-label={site.name}>Navjeet <span class="text-gold-2">Kaur</span> Phagura</a>
     <button id="menu-toggle" type="button" class="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-white/30" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <i data-menu-open class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
-      <i data-menu-close class="fa-solid fa-xmark text-xl" aria-hidden="true" hidden></i>
+      <Icon data-menu-open class="fa-solid fa-bars text-xl" aria-hidden="true" />
+      <Icon data-menu-close class="fa-solid fa-xmark text-xl" aria-hidden="true" hidden />
     </button>
   </div>
   <div id="mobile-menu" class="mobile-menu bg-navy" hidden>
     <nav class="container-site flex flex-col gap-1 py-5" aria-label="Mobile sections">
       {links.map(link => (
         <a data-nav-link data-mobile-link href={link.href} class="mobile-link flex items-center gap-4 rounded-lg px-3 py-3 text-lg font-semibold">
-          <i class={`${link.icon} w-6 text-center text-gold-2`} aria-hidden="true"></i>{link.label}
+          <Icon class={`${link.icon} w-6 text-center text-gold-2`} aria-hidden="true" />{link.label}
         </a>
       ))}
     </nav>
     <div class="container-site border-t border-white/15 py-5">
       <div class="mb-5 flex gap-3">
-        {contacts.map(c => <a class="grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-gold-2" href={c.href} aria-label={c.label} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined}><i class={c.icon} aria-hidden="true"></i></a>)}
+        {contacts.map(c => <a class="grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-gold-2" href={c.href} aria-label={c.label} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined}><Icon class={c.icon} aria-hidden="true" /></a>)}
       </div>
       <a class="btn btn-primary w-full" href={site.booking.url} target="_blank" rel="noopener noreferrer">{site.booking.label}</a>
     </div>

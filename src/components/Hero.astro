@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/navneet.jpeg";
+import Icon from "./Icon.astro";
 import { site } from "../config/site.js";
 ---
 <section id="top" class="relative flex items-center overflow-hidden hero-panel pb-20 pt-28 text-white lg:min-h-[calc(100svh-48px)] lg:py-16">
@@ -9,12 +12,12 @@ import { site } from "../config/site.js";
 
       <p class="eyebrow mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-bold text-gold-2">
         <a href={site.instagram.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition-colors hover:text-white">
-          <i class="fa-brands fa-instagram" aria-hidden="true"></i>{site.instagram.handle}
+          <Icon class="fa-brands fa-instagram" aria-hidden="true" />{site.instagram.handle}
         </a>
       </p>
 
       <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-white/85">
-        <i class="fa-solid fa-earth-americas text-gold-2" aria-hidden="true"></i>
+        <Icon class="fa-solid fa-earth-americas text-gold-2" aria-hidden="true" />
         Serving clients across Canada &amp; the USA
       </p>
 
@@ -30,7 +33,7 @@ import { site } from "../config/site.js";
     <div class="hero-visual relative mx-auto w-full max-w-[430px] lg:justify-self-end">
       <div class="absolute -inset-5 rounded-[48%_48%_24px_24px] bg-gradient-to-br from-gold/20 to-navy-2 blur-xl"></div>
       <div class="relative aspect-[4/5] overflow-hidden rounded-[48%_48%_22px_22px] border border-gold-2/70 bg-navy-2 shadow-2xl">
-        <img src={site.headshot} alt="Navjeet Kaur Phagura, financial consultant" width="900" height="1185" fetchpriority="high" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+        <Image src={portrait} widths={[400, 640, 900]} sizes="(min-width: 470px) 430px, calc(100vw - 40px)" format="webp" quality={82} loading="eager" decoding="async" alt="Navjeet Kaur Phagura, financial consultant" width={640} height={843} fetchpriority="high" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
         <div class="absolute inset-0 hidden place-items-center bg-navy text-6xl font-semibold tracking-widest text-gold-2">NKP</div>
       </div>
       <p class="relative mt-5 text-center text-sm text-white/65">{site.firm} · Based in Langley, BC</p>

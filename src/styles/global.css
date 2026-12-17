@@ -1,4 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap");
+@font-face {
+    font-family: "Cormorant Garamond";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Cormorant Garamond";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Cormorant Garamond";
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+    src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Cormorant Garamond";
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+    src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Inter";
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -182,3 +216,8 @@ h3 {
 @media (min-width: 1024px) {
     html { scroll-padding-top: 1.5rem; }
 }
+
+
+/* Inline icons keep the original icon sizing and inherit the surrounding color. */
+.site-icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+.site-icon[hidden] { display: none; }

@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { site } from "../config/site.js";
 ---
 <footer id="contact" class="bg-navy pb-10 pt-16 text-center text-white lg:text-left">
@@ -9,7 +10,7 @@ import { site } from "../config/site.js";
         <p class="eyebrow font-bold text-gold-2 flex mt-5  flex-wrap items-center gap-x-3 gap-y-1">
   
   <a href={site.instagram.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white transition-colors">
-    <i class="fa-brands fa-instagram" aria-hidden="true"></i>{site.instagram.handle}
+    <Icon class="fa-brands fa-instagram" aria-hidden="true" />{site.instagram.handle}
   </a>
 </p>
         <p class="mx-auto mt-6 max-w-sm text-sm text-white/60 lg:mx-0">{site.firm}<br />{site.location}</p>
@@ -18,20 +19,20 @@ import { site } from "../config/site.js";
         <div>
           <h3 class="font-sans text-sm font-bold uppercase tracking-widest text-gold-2">Explore</h3>
           <ul class="mt-4 space-y-3 text-sm text-white/70">
-            <li><a href="#about"><i class="fa-solid fa-user mr-2"></i>About</a></li>
-            <li><a href="#services"><i class="fa-solid fa-briefcase mr-2"></i>Services</a></li>
-            <li><a href="#partners"><i class="fa-solid fa-handshake mr-2"></i>Partnerships</a></li>
-            <li><a href="#faq"><i class="fa-solid fa-circle-question mr-2"></i>FAQ</a></li>
+            <li><a href="#about"><Icon class="fa-solid fa-user mr-2" />About</a></li>
+            <li><a href="#services"><Icon class="fa-solid fa-briefcase mr-2" />Services</a></li>
+            <li><a href="#partners"><Icon class="fa-solid fa-handshake mr-2" />Partnerships</a></li>
+            <li><a href="#faq"><Icon class="fa-solid fa-circle-question mr-2" />FAQ</a></li>
           </ul>
         </div>
         <div>
           <h3 class="font-sans text-sm font-bold uppercase tracking-widest text-gold-2">Contact</h3>
           <ul class="mt-4 space-y-3 break-words text-sm text-white/70">
-            <li><i class="fa-solid fa-envelope mr-2"></i><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><i class="fa-solid fa-phone mr-2"></i><a href={site.phoneHref}>{site.phone}</a></li>
-            <li><i class="fa-brands fa-instagram mr-2"></i><a href={site.instagram.url} target="_blank" rel="noopener">{site.instagram.handle}</a></li>
-            <li><i class="fa-brands fa-linkedin mr-2"></i><a href={site.linkedin.url} target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><i class="fa-solid fa-location-dot mr-2"></i>{site.location}</li>
+            <li><Icon class="fa-solid fa-envelope mr-2" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><Icon class="fa-solid fa-phone mr-2" /><a href={site.phoneHref}>{site.phone}</a></li>
+            <li><Icon class="fa-brands fa-instagram mr-2" /><a href={site.instagram.url} target="_blank" rel="noopener">{site.instagram.handle}</a></li>
+            <li><Icon class="fa-brands fa-linkedin mr-2" /><a href={site.linkedin.url} target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><Icon class="fa-solid fa-location-dot mr-2" />{site.location}</li>
           </ul>
         </div>
       </div>

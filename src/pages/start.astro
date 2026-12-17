@@ -1,4 +1,8 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/navneet.jpeg";
+import portrait2 from "../assets/navneet2.jpeg";
+import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import LandingForm from "../components/LandingForm.astro";
 import Reviews from "../components/Reviews.astro";
@@ -54,7 +58,7 @@ const stats = [
           <ul class="mt-5 space-y-2 text-white/90">
             {checklistPoints.map((point) => (
               <li class="flex items-start gap-3">
-                <i class="fa-solid fa-circle-check mt-1 text-gold" aria-hidden="true"></i>
+                <Icon class="fa-solid fa-circle-check mt-1 text-gold" aria-hidden="true" />
                 <span>{point}</span>
               </li>
             ))}
@@ -62,11 +66,12 @@ const stats = [
 
           <div class="mt-7 flex items-center gap-4">
             <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-gold bg-navy-2">
-              <img
-                src={site.headshot}
+              <Image
+                src={portrait}
+                format="webp" quality={75} decoding="async" loading="eager"
                 alt="Navjeet Kaur Phagura, financial consultant"
-                width="56"
-                height="56"
+                width={112}
+                height={147}
                 fetchpriority="high"
                 class="h-full w-full object-cover object-top"
                 onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')"
@@ -102,11 +107,12 @@ const stats = [
     <!-- Short about + booking -->
     <section class="bg-navy py-14 text-white lg:py-20">
       <div class="container-site grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-10">
-        <img
-          src={site.headshot2}
+        <Image
+          src={portrait2}
+          format="webp" quality={80} decoding="async"
           alt="Navjeet Kaur Phagura, financial consultant"
-          width="160"
-          height="160"
+          width={320}
+          height={370}
           loading="lazy"
           class="mx-auto h-36 w-36 rounded-full border-2 border-gold object-cover object-top md:h-40 md:w-40"
         />
@@ -118,11 +124,11 @@ const stats = [
           <p class="serif mt-3 text-xl text-gold-2">{site.motto}</p>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row md:justify-start sm:justify-center">
             <a class="btn btn-primary" href={site.booking.url} target="_blank" rel="noopener">
-              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+              <Icon class="fa-solid fa-calendar-check" aria-hidden="true" />
               Book your free 45-minute review
             </a>
             <a class="btn btn-outline text-white" href="#top">
-              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+              <Icon class="fa-solid fa-file-arrow-down" aria-hidden="true" />
               Get the free checklist
             </a>
           </div>
@@ -140,15 +146,15 @@ const stats = [
           <p class="mt-1 text-gold-2">{site.tagline}</p>
           <p class="mt-3 text-sm text-white/70">{site.firm}<br />{site.location}</p>
           <a class="btn btn-outline mt-5 text-white" href={site.websiteUrl}>
-            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <Icon class="fa-solid fa-globe" aria-hidden="true" />
             Visit my full website
           </a>
         </div>
         <ul class="space-y-3 text-white/85">
-          <li><a class="hover:text-gold-2" href={`mailto:${site.email}`}><i class="fa-solid fa-envelope mr-2 text-gold" aria-hidden="true"></i>{site.email}</a></li>
-          <li><a class="hover:text-gold-2" href={site.phoneHref}><i class="fa-solid fa-phone mr-2 text-gold" aria-hidden="true"></i>{site.phone}</a></li>
-          <li><a class="hover:text-gold-2" href={site.instagram.url} target="_blank" rel="noopener"><i class="fa-brands fa-instagram mr-2 text-gold" aria-hidden="true"></i>{site.instagram.handle}</a></li>
-          <li><a class="hover:text-gold-2" href={site.linkedin.url} target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in mr-2 text-gold" aria-hidden="true"></i>LinkedIn</a></li>
+          <li><a class="hover:text-gold-2" href={`mailto:${site.email}`}><Icon class="fa-solid fa-envelope mr-2 text-gold" aria-hidden="true" />{site.email}</a></li>
+          <li><a class="hover:text-gold-2" href={site.phoneHref}><Icon class="fa-solid fa-phone mr-2 text-gold" aria-hidden="true" />{site.phone}</a></li>
+          <li><a class="hover:text-gold-2" href={site.instagram.url} target="_blank" rel="noopener"><Icon class="fa-brands fa-instagram mr-2 text-gold" aria-hidden="true" />{site.instagram.handle}</a></li>
+          <li><a class="hover:text-gold-2" href={site.linkedin.url} target="_blank" rel="noopener"><Icon class="fa-brands fa-linkedin-in mr-2 text-gold" aria-hidden="true" />LinkedIn</a></li>
         </ul>
       </div>
 

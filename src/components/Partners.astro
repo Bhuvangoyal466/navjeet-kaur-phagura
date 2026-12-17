@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { site } from "../config/site.js";
 
 const strategies = [
@@ -75,7 +76,7 @@ const partners = [
       {strategies.map(s =>
         <article data-reveal class="ptn-reveal rounded-2xl border border-line bg-cream p-6 transition hover:-translate-y-1 hover:border-gold">
           <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy text-lg text-gold-2">
-            <i class={s.icon} aria-hidden="true"></i>
+            <Icon class={s.icon} aria-hidden="true" />
           </span>
           <h3 class="mt-5 text-lg text-navy">{s.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
@@ -96,7 +97,7 @@ const partners = [
       {partners.map(p =>
         <article data-reveal class="ptn-reveal ptn-card relative flex flex-col overflow-hidden rounded-2xl border border-line bg-cream p-6 card-shadow">
           <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy text-lg text-gold-2">
-            <i class={p.icon} aria-hidden="true"></i>
+            <Icon class={p.icon} aria-hidden="true" />
           </span>
           <h3 class="mt-4 text-xl text-navy">{p.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
@@ -107,7 +108,7 @@ const partners = [
             rel="noopener"
             class="ptn-link mt-auto pt-4 inline-flex items-center gap-2 text-sm font-bold text-navy"
           >
-            Let's partner <i class="fa-solid fa-arrow-right ptn-arrow" aria-hidden="true"></i>
+            Let's partner <Icon class="fa-solid fa-arrow-right ptn-arrow" aria-hidden="true" />
           </a>
           <span class="ptn-bar" aria-hidden="true"></span>
         </article>
