@@ -20,7 +20,7 @@ function element({ value = "", hidden = false, checked = false } = {}) {
   };
 }
 
-function makeForm() {
+function makeForm(configured = true) {
   const fields = Object.fromEntries(["firstName", "email", "phone", "interest", "website", "botcheck"].map(name => [name, element()]));
   const entry = element(), success = element({ hidden: true }), title = element(), error = element({ hidden: true }), button = element();
   const fieldErrors = Object.fromEntries(Object.keys(fields).map(name => [name, element()]));
@@ -28,6 +28,7 @@ function makeForm() {
   button.disabled = true;
   const card = { querySelector: (selector) => ({ "[data-lead-entry]": entry, "[data-lead-success]": success, "[data-lead-success-title]": title })[selector] };
   const form = Object.assign(element(), {
+    dataset: { configured: String(configured) },
     elements: { namedItem: name => fields[name] },
     closest: () => card,
     querySelector: selector => ({ "[data-lead-error]": error, "[data-lead-submit]": button })[selector] ?? fieldErrors[selector.match(/"(.+?)"/)?.[1]],
@@ -37,13 +38,13 @@ function makeForm() {
 }
 
 test("shared form coordinator validates, prevents spam/duplicate submits, retries and confirms", async () => {
-  const home = makeForm(), landing = makeForm();
+  const landing = makeForm(), unconfigured = makeForm(false);
   const originals = { document: globalThis.document, window: globalThis.window, fetch: globalThis.fetch, FormData: globalThis.FormData };
   const NativeFormData = globalThis.FormData;
   let calls = 0, mode = "failure";
   let release;
   try {
-    globalThis.document = { querySelectorAll: () => [home.form, landing.form] };
+    globalThis.document = { querySelectorAll: () => [landing.form, unconfigured.form] };
     globalThis.window = { location: { href: "https://example.com/start/?utm_source=instagram" } };
     globalThis.FormData = class extends NativeFormData {
       constructor(form) {
@@ -60,48 +61,47 @@ test("shared form coordinator validates, prevents spam/duplicate submits, retrie
       return { ok: mode !== "failure", json: async () => ({ success: mode !== "failure" }) };
     };
     await import("../src/scripts/form.js");
-    assert.equal(home.button.disabled, false);
     assert.equal(landing.button.disabled, false);
-    const submit = (target) => target.form.emit("submit", { preventDefault() {} });
-    await submit(home);
+    assert.equal(unconfigured.button.disabled, true);
+    let prevented = false;
+    await unconfigured.form.emit("submit", { preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
     assert.equal(calls, 0);
-    assert.equal(home.fields.firstName.focused, true);
-    for (const field of ["firstName", "email", "phone", "interest"]) assert.equal(home.fields[field].getAttribute("aria-invalid"), "true");
+    const submit = (target) => target.form.emit("submit", { preventDefault() {} });
+    await submit(landing);
+    assert.equal(calls, 0);
+    assert.equal(landing.fields.firstName.focused, true);
+    for (const field of ["firstName", "email", "phone", "interest"]) assert.equal(landing.fields[field].getAttribute("aria-invalid"), "true");
     const fill = target => {
       target.fields.firstName.value = " Demo Visitor ";
       target.fields.email.value = "visitor@example.com";
       target.fields.phone.value = "+1 (604) 555-0123";
       target.fields.interest.value = leadInterests[0];
     };
-    fill(home); home.fields.website.value = "spam";
-    await submit(home);
+    fill(landing); landing.fields.website.value = "spam";
+    await submit(landing);
     assert.equal(calls, 0);
-    home.fields.website.value = "";
-    await submit(home);
+    landing.fields.website.value = "";
+    await submit(landing);
     assert.equal(calls, 1);
-    assert.equal(home.error.classList.contains("hidden"), false);
-    assert.equal(home.button.disabled, false);
-    assert.equal(home.fields.firstName.value, " Demo Visitor ");
+    assert.equal(landing.error.classList.contains("hidden"), false);
+    assert.equal(landing.button.disabled, false);
+    assert.equal(landing.fields.firstName.value, " Demo Visitor ");
     mode = "pending";
-    const pending = submit(home);
-    assert.equal(home.button.disabled, true);
-    assert.equal(home.form.getAttribute("aria-busy"), "true");
-    await submit(home);
+    const pending = submit(landing);
+    assert.equal(landing.button.disabled, true);
+    assert.equal(landing.form.getAttribute("aria-busy"), "true");
+    await submit(landing);
     assert.equal(calls, 2);
     release();
     await pending;
-    assert.equal(home.entry.classList.contains("hidden"), true);
-    assert.equal(home.success.classList.contains("hidden"), false);
-    assert.equal(home.title.textContent, "Thank you, Demo Visitor!");
-    assert.equal(home.success.focused, true);
-    assert.equal(home.form.getAttribute("aria-busy"), null);
-    assert.equal(home.fields.firstName.value, "");
-    assert.equal(landing.success.classList.contains("hidden"), true);
-    fill(landing);
-    mode = "success";
-    await submit(landing);
-    assert.equal(calls, 3);
+    assert.equal(landing.entry.classList.contains("hidden"), true);
     assert.equal(landing.success.classList.contains("hidden"), false);
+    assert.equal(landing.title.textContent, "Thank you, Demo Visitor!");
+    assert.equal(landing.success.focused, true);
+    assert.equal(landing.form.getAttribute("aria-busy"), null);
+    assert.equal(landing.fields.firstName.value, "");
+    assert.equal(unconfigured.success.classList.contains("hidden"), true);
     assert.equal(globalThis.window.location.href, "https://example.com/start/?utm_source=instagram");
   } finally {
     for (const [key, value] of Object.entries(originals)) {

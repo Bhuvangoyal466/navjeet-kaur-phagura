@@ -4,6 +4,10 @@ import {
 } from "../config/lead.js";
 
 for (const form of document.querySelectorAll("[data-lead-form]")) {
+  if (form.dataset.configured !== "true") {
+    form.addEventListener("submit", event => event.preventDefault());
+    continue;
+  }
   const card = form.closest("[data-lead-card]");
   const entry = card.querySelector("[data-lead-entry]");
   const success = card.querySelector("[data-lead-success]");

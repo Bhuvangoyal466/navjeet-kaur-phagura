@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { site } from "../src/config/site.js";
 
 for (const page of ["index.html", "start/index.html"]) {
   const html = readFileSync(join("dist", page), "utf8");
@@ -24,8 +25,10 @@ for (const page of ["index.html", "start/index.html"]) {
 }
 
 const assets = readdirSync("dist/_astro");
+let builtCss = "";
 for (const filename of assets.filter(file => file.endsWith(".css"))) {
   const css = readFileSync(join("dist/_astro", filename), "utf8");
+  builtCss += css;
   assert.ok(!/fonts\.googleapis\.com|cdnjs\.cloudflare\.com/.test(css), "Remote CSS font load");
   for (const [, raw] of css.matchAll(/url\(([^)]+\.woff2)["']?\)/g)) {
     const url = raw.replace(/^["']/, "");
@@ -36,6 +39,11 @@ assert.ok(assets.some(f => /inter.*\.woff2$/.test(f)));
 assert.ok(assets.some(f => /cormorant.*\.woff2$/.test(f)));
 assert.ok(!assets.some(f => f.endsWith(".woff")));
 console.log("Local WOFF2 fonts verified; no legacy icon/font CDN dependency");
+assert.match(builtCss, /animation:marquee-scroll[^;{}]*linear infinite/, "Marquee must animate continuously");
+assert.match(builtCss, /translate(?:X)?\(-50%\)/, "Marquee must loop exactly one of the two groups");
+assert.match(builtCss, /animation-play-state:paused/, "Marquee pause control needs CSS support");
+assert.match(builtCss, /prefers-reduced-motion/, "Motion preference support missing");
+assert.match(builtCss, /reveal-pending/, "Scroll reveal styles missing");
 
 // Static smoke checks complement (not replace) real-browser interaction testing.
 const expectedIndexing = process.argv.find(arg => arg.startsWith("--expect-indexing="))?.split("=")[1];
@@ -110,18 +118,28 @@ for (const [route, nodes] of Object.entries(routes)) {
     if (expectedIndexing) assert.equal(indexed, expectedIndexing === "on");
   }
   const forms = nodes.filter(node => node.name === "form" && "data-lead-form" in node.attrs);
-  if (expectedForms) assert.equal(forms.length, expectedForms === "available" ? 1 : 0);
-  if (forms.length) {
-    assert.equal(forms.length, 1, `${route}: duplicate forms`);
-    const required = nodes.filter(node => ["input", "select"].includes(node.name) && "required" in node.attrs).map(node => node.attrs.name).sort();
-    assert.deepEqual(required, ["email", "firstName", "interest", "phone"]);
-    for (const field of required) {
-      const input = nodes.find(node => node.attrs.name === field && ["input", "select"].includes(node.name));
-      assert.ok(nodes.some(node => node.name === "label" && node.attrs.for === input.attrs.id), `${route}: field missing label`);
-    }
+  if (route === "/") {
+    assert.ok(nodes.filter(node => node.name === "a" && node.attrs.href === site.booking.url).length >= 5, "Booking CTAs must remain direct");
+    assert.equal(forms.length, 0, "Homepage must not collect checklist leads");
+    assert.ok(nodes.filter(node => node.name === "a" && node.attrs.href === "/start/").length >= 3, "Checklist CTAs must link to landing page");
+    assert.ok(!nodes.some(node => node.attrs.id === "rail-toggle"), "Old pin control must not return");
+    assert.equal(nodes.filter(node => node.name === "a" && "data-nav-link" in node.attrs).length, 10, "Five navigation links in desktop and mobile menu");
+    assert.equal(nodes.filter(node => node.attrs.class?.split(" ").includes("marquee-group")).length, 2, "Two identical marquee groups required");
+    assert.ok(nodes.some(node => "data-marquee-toggle" in node.attrs));
   } else {
-    assert.ok(nodes.some(node => "data-lead-unavailable" in node.attrs), `${route}: no configuration fallback`);
-    assert.ok(!nodes.some(node => node.attrs.name === "access_key"), `${route}: unconfigured identifier present`);
+    assert.equal(forms.length, 1, "Landing page must always show its form");
+    const configured = forms[0].attrs["data-configured"] === "true";
+    if (expectedForms) assert.equal(configured, expectedForms === "available");
+    const required = nodes.filter(node => ["input", "select"].includes(node.name) && "required" in node.attrs);
+    assert.deepEqual(required.map(node => node.attrs.id.replace("landing-lead-", "")).sort(), ["email", "firstName", "interest", "phone"]);
+    for (const { attrs } of required) {
+      assert.ok(nodes.some(node => node.name === "label" && node.attrs.for === attrs.id), "Required field missing label");
+      assert.equal(attrs.name, configured ? attrs.id.replace("landing-lead-", "") : undefined, "Preview fields must not transmit PII");
+    }
+    assert.equal(nodes.some(node => node.attrs.name === "access_key"), configured);
+    assert.equal(nodes.some(node => "data-lead-unavailable" in node.attrs), !configured);
+    assert.ok(nodes.some(node => node.name === "button" && "data-lead-submit" in node.attrs && "disabled" in node.attrs));
+    assert.ok(!nodes.some(node => node.attrs.id === "side-nav"), "Standalone landing page must not use main nav");
   }
   console.log(`${route}: landmarks, navigation targets, accessibility ID references, local links and lead-form state verified`);
 }

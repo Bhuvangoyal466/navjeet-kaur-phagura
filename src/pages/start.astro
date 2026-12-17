@@ -45,13 +45,13 @@ const stats = [
     <section id="top" class="bg-navy landing-panel text-white">
       <div class="container-site grid items-start gap-8 pb-12 pt-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pb-16 lg:pt-12">
 
-        <div>
+        <div data-enter>
           <p class="eyebrow text-gold-2">A free resource</p>
           <h1 class="mt-3 text-white">
             Get <em class="text-gold-2">clarity</em> on your next money move.
           </h1>
           <p class="mt-4 max-w-xl text-lg text-white/80">
-            Request the free Money Clarity Checklist by email. Clear, simple guidance for families and business owners, with no pressure.
+            Fill in your details to request the free Money Clarity Checklist by email. Clear, simple guidance for families and business owners, with no pressure.
           </p>
 
           <ul class="mt-5 space-y-2 text-white/90">
@@ -93,7 +93,7 @@ const stats = [
     <section class="pb-10 pt-4" aria-label="Community and results">
       <div class="container-site grid grid-cols-3 gap-4 text-center">
         {stats.map(([number, label]) => (
-          <div>
+          <div data-reveal>
             <p class="serif text-3xl font-bold text-navy sm:text-5xl">{number}</p>
             <p class="mt-1 text-xs font-semibold text-ink sm:text-base">{label}</p>
           </div>
@@ -115,7 +115,7 @@ const stats = [
           loading="lazy"
           class="mx-auto h-36 w-36 rounded-full border-2 border-gold object-cover object-top md:h-40 md:w-40"
         />
-        <div class="text-center md:text-left">
+        <div data-reveal class="text-center md:text-left">
           <h2 class="text-white" style="font-size:clamp(1.8rem,3.5vw,2.4rem)">Hi, I'm Navjeet</h2>
           <p class="mt-3 text-white/85">
             I help families and business owners make confident money decisions, from protecting the people they love to planning for what comes next. Prefer to talk it through? Book a free, no-pressure conversation.
@@ -126,7 +126,7 @@ const stats = [
               <Icon class="fa-solid fa-calendar-check" aria-hidden="true" />
               Book your free 45-minute review
             </a>
-            <a class="btn btn-outline text-white" href="#top">
+            <a class="btn btn-outline text-white" href="#checklist">
               <Icon class="fa-solid fa-file-arrow-down" aria-hidden="true" />
               Get the free checklist
             </a>
@@ -168,4 +168,5 @@ const stats = [
       </div>
     </div>
   </footer>
+  <script>import "../scripts/animations.js";</script>
 </Base>

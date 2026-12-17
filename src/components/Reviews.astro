@@ -18,7 +18,7 @@ const expectations = [
   aria-labelledby={isLanding ? "start-reviews-heading" : "reviews-heading"}
 >
   <div class="container-site">
-    <div class="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+    <div data-reveal class="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
       <h2 id={isLanding ? "start-reviews-heading" : "reviews-heading"} class="text-navy">
         {reviews.length ? "What clients say" : "What to expect from a conversation"}
       </h2>
@@ -58,7 +58,7 @@ const expectations = [
     ) : (
       <div class="grid gap-5 md:grid-cols-3" data-review-fallback>
         {expectations.map(({ title, description, icon }) => (
-          <article class="card-shadow rounded-2xl border border-line bg-white p-6 sm:p-8">
+          <article data-reveal class="card-shadow rounded-2xl border border-line bg-white p-6 sm:p-8">
             <span class="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-cream text-gold-ink">
               <Icon class={`fa-solid ${icon}`} aria-hidden="true" />
             </span>

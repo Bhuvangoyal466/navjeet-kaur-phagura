@@ -6,7 +6,7 @@ import { site } from "../config/site.js";
 ---
 <section id="about" class="section-pad overflow-hidden bg-navy text-white">
   <div class="container-site grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
-    <div class="about-image relative mx-auto w-full max-w-[390px]">
+    <div data-reveal class="about-image relative mx-auto w-full max-w-[390px]">
       <div class="absolute -inset-3 rounded-3xl border border-gold/60"></div>
       <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-navy-2">
         <Image src={portrait} widths={[400, 640, 800]} sizes="(min-width: 430px) 390px, calc(100vw - 40px)" format="webp" quality={80} decoding="async" alt="Navjeet Kaur Phagura, financial consultant" width={640} height={740} loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
