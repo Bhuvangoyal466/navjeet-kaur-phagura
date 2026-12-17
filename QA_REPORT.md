@@ -14,7 +14,7 @@
 | Asset optimization | Pass | Responsive local WebP, dimensions and loading attributes, local WOFF2, inline SVG icons; no remote font stylesheets. |
 | Social preview | Pass (local) | JPEG present, inspected locally at 1200×630; final owner approval and live link previews pending. |
 
-The forms use test doubles for submissions. No actual Web3Forms request or email was sent. The production simulation uses a reserved test origin and intentionally invalid/non-live provider identifier, never real credentials. Nothing was deployed. These checks do **not** measure real rendering, interaction, accessibility conformance, delivery or Core Web Vitals.
+The forms use test doubles for submissions. No actual Web3Forms request or email was sent. The site only acknowledges a provider-confirmed lead; incoming owner notifications are a Web3Forms dashboard setting, and visitor autoresponder must remain off. The production simulation uses a reserved test origin and intentionally invalid/non-live provider identifier, never real credentials. Nothing was deployed. These checks do **not** measure real rendering, interaction, accessibility conformance, delivery or Core Web Vitals.
 
 ## Repeatable local checks
 
@@ -52,7 +52,7 @@ A Chromium executable was not available in the development environment. Run thes
 | Homepage and /start | View at approx. 360px, 390px, 768px, 1024px and 1440px; no horizontal overflow, clipped or overlapping text, obstructed CTA, or broken portrait crops. |
 | Navigation | Desktop side rail hover/focus and active-section highlight; no normal-height scrollbar; mobile menu open/close, Escape, Tab/Shift+Tab, correct focus, scroll lock, target anchor and sticky CTA behavior. |
 | Accessibility and motion | Visible keyboard focus, accessible names, seamless marquee loop with pause/resume, hover and scroll reveal effects, native FAQ expansion, readable contrasts, reduced-motion behavior, screen reader landmarks/labels. |
-| Forms | Check all homepage checklist links open /start/ while booking remains direct; real approved submission on /start/, required-field focus, invalid email/phone/interest, sending/error/retry and success state; no duplicate submission or forced redirect; confirm actual notification and checklist follow-up. |
+| Forms | Check all homepage checklist links open /start/ while booking remains direct; real approved submission on /start/, required-field focus, invalid email/phone/interest, sending/error/retry and success state; no duplicate submission or forced redirect; confirm the owner's lead notification and submission record; no automatic visitor email; confirm the checklist fulfillment plan before launch. |
 | External links | Calendly booking, email, telephone, Instagram, LinkedIn and source-review links open as expected. |
 | Production | Correct real canonical URL/domain and Indexing settings, sitemap only homepage, robots and OG/Twitter image reachable, live privacy/claims and service scopes approved; dependency audit reviewed. |
 | Launch | Owner explicitly approves production deployment; test HTTPS and preview before release, then verify live submissions, Search Console and post-launch Core Web Vitals. |

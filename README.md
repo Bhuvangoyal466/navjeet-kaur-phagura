@@ -228,19 +228,35 @@ directly. The form requires a first name, email, Canadian/US phone number
 (10 digits or +1), and an interest. To preview it locally, open the development
 server address (normally `http://localhost:4321`) with `/start/` appended.
 A success message appears only after Web3Forms confirms submission. It confirms
-a request, not an automatically delivered checklist. Email delivery of the
-resource remains the owner's responsibility. Calendly booking is optional and
-no visitor details are appended to the booking URL.
+a request, not email delivery. The website does not send a confirmation or
+checklist email to the visitor, and does not use SMTP, an email backend, or an
+autoresponder. Web3Forms may notify the form owner's configured mailbox, which
+the owner approved for incoming leads. Calendly booking is optional and no
+visitor details are appended to the booking URL.
 
-1. Copy `.env.example` to `.env` for local development and set
-   `PUBLIC_WEB3FORMS_ACCESS_KEY` to the form identifier from your Web3Forms account.
-2. In Vercel, set the same variable for the appropriate Preview and Production
-   environments before the final deployment. Development PRs may merge before Vercel is configured.
-3. Verify form submission and email receipt with an owner-approved test; verify
-   that the checklist can be provided as promised. If the variable is absent or
-   invalid, the landing page still displays its form for visual preview, but
-   disables submission and cannot send the visitor’s details. There is no
-   checklist email fallback.
+1. Create or sign in to a [Web3Forms account](https://app.web3forms.com/).
+   Create a form named **Money Clarity Checklist** with the approved lead
+   recipient email address and verify the mailbox as required. Copy the form's
+   access key from its settings/integration instructions. Leave visitor
+   autoresponder/auto-reply disabled.
+2. Copy `.env.example` to `.env.local` for local development and set
+   `PUBLIC_WEB3FORMS_ACCESS_KEY` to that access key. Never commit the value.
+   Restart Astro after adding or changing an environment variable.
+3. Open `/start/` and submit one approved fictional test lead. Confirm
+   the on-page success message, all four fields in the form's submission
+   history or owner notification, and no automatic message to the visitor.
+4. For the hosting project, configure that variable before creating the build.
+   Prefer a separate test form/key for non-production environments. A changed
+   environment variable requires a fresh static build/deployment.
+5. If the variable is absent or invalid, the landing page still displays its
+   form for visual preview, but disables submission and cannot send visitor
+   details. There is no checklist email fallback.
+
+A checklist PDF is not included in the current repository. Confirm that the
+owner can fulfill requests (manually or using a supplied downloadable resource)
+before opening the checklist campaign to the public. Do not claim a checklist
+has been sent when only the lead submission has been received.
+
 
 Web3Forms intentionally uses a public form identifier in its browser-side API;
 it is not a private server credential. See its [API reference](https://docs.web3forms.com/getting-started/api-reference)
@@ -266,9 +282,12 @@ review or aggregate-rating schema unless independently verified and applicable.
 ### Deployment and setup
 
 Code merges into master are development milestones, not authorization to launch.
-Vercel project setup, environment configuration and live testing are intentionally
-deferred. See [the refinement and launch tracker](REFINEMENT_CHECKLIST.md) for
-the complete final deployment checklist.
+Vercel can host the static Astro build without an adapter. Use a host/plan
+that permits commercial lead generation: Vercel Hobby is restricted to
+personal/non-commercial use, so it is not suitable for the live business
+campaign. A local/non-commercial demo should not collect real customer leads.
+See [the refinement and launch tracker](REFINEMENT_CHECKLIST.md) for the
+remaining final deployment checklist.
 
 
 ### Performance and assets
