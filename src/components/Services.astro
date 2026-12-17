@@ -56,8 +56,8 @@ const services = [
     </div>
 
     <div class="svc-grid mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {services.map((s, i) =>
-        <article class="svc-card group relative flex flex-col rounded-2xl border border-line bg-white p-7 card-shadow" style={`--i:${i}`}>
+      {services.map(s =>
+        <article data-reveal class="svc-card group relative flex flex-col rounded-2xl border border-line bg-white p-7 card-shadow">
 
           <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-xl text-gold-2">
             <i class={s.icon} aria-hidden="true"></i>
@@ -109,31 +109,7 @@ const services = [
   }
   .svc-card:hover .svc-bar { transform: scaleX(1); }
 
-  /* Scroll reveal: only active once JS has run, so cards never stay hidden */
-  #services.svc-ready .svc-card { opacity: 0; transform: translateY(24px); }
-  #services.svc-ready .svc-card.is-visible {
-    opacity: 1; transform: none;
-    transition-delay: calc(var(--i) * 70ms);
-  }
-  #services.svc-ready .svc-card.is-visible:hover { transition-delay: 0s; }
-
   @media (prefers-reduced-motion: reduce) {
     .svc-card, .svc-arrow, .svc-bar, .svc-title, .svc-text, .svc-link { transition: none !important; }
-    #services.svc-ready .svc-card { opacity: 1; transform: none; }
   }
 </style>
-
-<script>
-  const section = document.querySelector("#services");
-  const cards = document.querySelectorAll("#services .svc-card");
-
-  if (section && cards.length && "IntersectionObserver" in window) {
-    section.classList.add("svc-ready");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    cards.forEach((c) => io.observe(c));
-  }
-</script>
