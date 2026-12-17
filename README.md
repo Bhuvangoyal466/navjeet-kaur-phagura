@@ -218,3 +218,31 @@ npm run dev
 ```
 
 The website can then be opened using the local address shown by the development command.
+
+
+### Checklist request configuration
+
+Both the homepage and /start share a single lead form component. It requires a
+first name, email, Canadian/US phone number (10 digits or +1), and an interest.
+A success message appears only after Web3Forms confirms submission. It confirms
+a request, not an automatically delivered checklist. Email delivery of the
+resource remains the owner's responsibility. Calendly booking is optional and
+no visitor details are appended to the booking URL.
+
+1. Copy `.env.example` to `.env` for local development and set
+   `PUBLIC_WEB3FORMS_ACCESS_KEY` to the form identifier from your Web3Forms account.
+2. In Vercel, set the same variable for the appropriate Preview and Production
+   environments before merging this feature or deploying a new build.
+3. Verify form submission and email receipt with an owner-approved test; verify
+   that the checklist can be provided as promised. If the variable is absent or
+   invalid, both pages present an email and booking fallback instead of collecting
+   details or pretending a submission succeeded.
+
+Web3Forms intentionally uses a public form identifier in its browser-side API;
+it is not a private server credential. See its [API reference](https://docs.web3forms.com/getting-started/api-reference)
+and [troubleshooting guidance](https://docs.web3forms.com/getting-started/troubleshooting).
+Do not commit actual identifiers in source. Review provider spam/abuse controls
+and use a newly issued identifier if the old one has been abused. No live
+notification is sent by the automated tests.
+
+Run the lead validation and transport tests with `npm test`.

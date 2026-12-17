@@ -13,7 +13,6 @@ export const site = {
         url: "https://www.instagram.com/beyondthefinance/",
         handle: "@beyondthefinance",
     },
-    web3formsKey: "c96419cc-0396-4862-9137-e04ef6095dd0", // same key as Checklist.astro
     websiteUrl: "https://navjeet-kaur-phagura.vercel.app", // PLACEHOLDER: swap for the production domain
     linkedin: { url: "https://ca.linkedin.com/in/nav333" },
     booking: {
@@ -27,7 +26,6 @@ export const site = {
     headshot: "/images/navneet.jpeg", // PLACEHOLDER: add approved headshot
     headshot2: "/images/navneet2.jpeg",
     headshot3: "/images/navneet3.jpeg",
-    formEndpoint: "PLACEHOLDER_FORM_ENDPOINT", // PLACEHOLDER: connect a secure form backend
     siteUrl: "https://PLACEHOLDER-DOMAIN.com", // PLACEHOLDER: replace with production domain
     metaPixelId: "", // Optional; no tracking script loads unless an ID is supplied.
     analyticsId: "", // Optional; no tracking script loads unless an ID is supplied.
