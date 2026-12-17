@@ -6,7 +6,7 @@ import { reviews } from "../config/reviews.js";
 <section id="reviews" class="section-pad bg-cream">
   <div class="container-site">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow text-gold">Kind Words</p>
+      <p class="eyebrow text-gold-ink">Kind Words</p>
       <h2 class="mt-4 text-navy">What clients say</h2>
     </div>
 
@@ -53,21 +53,21 @@ import { reviews } from "../config/reviews.js";
   .rv-track { display: flex; gap: 24px; transition: transform .8s cubic-bezier(.22, 1, .36, 1); will-change: transform; touch-action: pan-y; }
   .rv-slide { flex: 0 0 100%; transition: transform .4s ease; }
   .rv-slide:hover { transform: translateY(-6px); }
-  .rv-quote { font-size: 1.75rem; color: rgba(230, 195, 92, .55); }
+  .rv-quote { font-size: 1.75rem; color: rgb(var(--color-gold) / .65); }
 
   .rv-btn {
     display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px;
-    border: 1px solid rgba(16, 32, 66, .2); background: #fff; color: #102042;
+    border: 1px solid rgb(var(--color-navy) / .2); background: #fff; color: rgb(var(--color-navy));
     transition: background-color .3s ease, color .3s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
   }
-  .rv-btn:hover { background: #102042; color: #f3dc92; transform: scale(1.1); }
+  .rv-btn:hover { background: rgb(var(--color-navy)); color: rgb(var(--color-gold-2)); transform: scale(1.1); }
   .rv-btn:active { transform: scale(.95); }
 
-  .rv-dot { height: 8px; width: 8px; border-radius: 9999px; background: rgba(16, 32, 66, .2); transition: width .4s ease, background-color .3s ease; }
-  .rv-dot.is-active { width: 28px; background: #e6c35c; }
+  .rv-dot { height: 8px; width: 8px; border-radius: 9999px; background: rgb(var(--color-navy) / .2); transition: width .4s ease, background-color .3s ease; }
+  .rv-dot.is-active { width: 28px; background: rgb(var(--color-gold)); }
 
-  .rv-progress { height: 3px; width: 140px; border-radius: 3px; background: rgba(16, 32, 66, .1); overflow: hidden; }
-  .rv-progress span { display: block; height: 100%; width: 100%; background: #e6c35c; transform: scaleX(0); transform-origin: left; }
+  .rv-progress { height: 3px; width: 140px; border-radius: 3px; background: rgb(var(--color-navy) / .1); overflow: hidden; }
+  .rv-progress span { display: block; height: 100%; width: 100%; background: rgb(var(--color-gold)); transform: scaleX(0); transform-origin: left; }
   .rv-progress span.run { animation: rv-fill var(--rv-delay, 5000ms) linear forwards; }
   @keyframes rv-fill { to { transform: scaleX(1); } }
 

@@ -48,8 +48,8 @@ const services = [
 <section id="services" class="section-pad bg-cream">
   <div class="container-site">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow text-gold">What I Offer</p>
-      <h2 class="mt-4 text-navy">Eight ways I can help. <em class="font-semibold text-gold">One plan</em> that fits you.</h2>
+      <p class="eyebrow text-gold-ink">What I Offer</p>
+      <h2 class="mt-4 text-navy">Eight ways I can help. <em class="font-semibold text-gold-ink">One plan</em> that fits you.</h2>
       <p class="mt-5 text-muted">
         Every family and business is different. Each area is shaped around your life and your goals, with no templates and no one-size-fits-all.
       </p>
@@ -57,8 +57,7 @@ const services = [
 
     <div class="svc-grid mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s, i) =>
-        <article class="svc-card group relative rounded-2xl border border-line bg-white p-7 card-shadow" style={`--i:${i}`}>
-          <span class="svc-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        <article class="svc-card group relative flex flex-col rounded-2xl border border-line bg-white p-7 card-shadow" style={`--i:${i}`}>
 
           <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-xl text-gold-2">
             <i class={s.icon} aria-hidden="true"></i>
@@ -71,7 +70,7 @@ const services = [
             href={site.booking.url}
             target="_blank"
             rel="noopener"
-            class="svc-link mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy"
+            class="svc-link mt-auto pt-6 inline-flex items-center gap-2 text-sm font-bold text-navy"
           >
             Book a free review
             <i class="fa-solid fa-arrow-right svc-arrow" aria-hidden="true"></i>
@@ -91,29 +90,20 @@ const services = [
 
 <style>
   .svc-card { overflow: hidden; transition: background-color .4s ease, border-color .3s ease, opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
-  .svc-card:hover { background: #0F1F3D; border-color: #0F1F3D; }
+  .svc-card:hover { background: rgb(var(--color-navy)); border-color: rgb(var(--color-navy)); }
   .svc-card:hover .svc-title,
   .svc-card:hover .svc-link { color: #fff; }
   .svc-card:hover .svc-text { color: rgba(255,255,255,.72); }
 
   .svc-title, .svc-text, .svc-link { transition: color .35s ease; }
 
-  /* Numbers: visibly dark by default, darker on hover */
-  .svc-number {
-    position: absolute; top: 14px; right: 22px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 3.5rem; font-weight: 700; line-height: 1;
-    color: rgba(15,31,61,.22);
-    transition: color .35s ease;
-  }
-  .svc-card:hover .svc-number { color: rgba(227,200,120,.9); }
 
   .svc-arrow { transition: transform .3s ease; }
   .svc-link:hover .svc-arrow { transform: translateX(5px); }
 
   .svc-bar {
     position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
-    background: linear-gradient(90deg, #C9A24A, #E3C878);
+    background: linear-gradient(90deg, rgb(var(--color-gold)), rgb(var(--color-gold-2)));
     transform: scaleX(0); transform-origin: left;
     transition: transform .5s cubic-bezier(.22,1,.36,1);
   }
@@ -128,7 +118,7 @@ const services = [
   #services.svc-ready .svc-card.is-visible:hover { transition-delay: 0s; }
 
   @media (prefers-reduced-motion: reduce) {
-    .svc-card, .svc-number, .svc-arrow, .svc-bar, .svc-title, .svc-text, .svc-link { transition: none !important; }
+    .svc-card, .svc-arrow, .svc-bar, .svc-title, .svc-text, .svc-link { transition: none !important; }
     #services.svc-ready .svc-card { opacity: 1; transform: none; }
   }
 </style>

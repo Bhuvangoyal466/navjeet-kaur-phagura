@@ -63,7 +63,7 @@ const partners = [
 
     <!-- Part 1: incorporated business owners -->
     <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow text-gold">For Incorporated Business Owners</p>
+      <p class="eyebrow text-gold-ink">For Incorporated Business Owners</p>
       <h2 class="mt-4 text-navy">Your business and your personal plan, working as one</h2>
       <p class="mt-5 text-muted">
         If you own a corporation, the money you keep in it and the way you take it out can make a real difference.
@@ -85,8 +85,8 @@ const partners = [
 
     <!-- Part 2: professional partnerships -->
     <div id="collaborations" class="mx-auto mt-24 max-w-2xl text-center">
-      <p class="eyebrow text-gold">Professional Partnerships</p>
-      <h2 class="mt-4 text-navy">Better outcomes through <em class="font-semibold text-gold">collaboration</em></h2>
+      <p class="eyebrow text-gold-ink">Professional Partnerships</p>
+      <h2 class="mt-4 text-navy">Better outcomes through <em class="font-semibold text-gold-ink">collaboration</em></h2>
       <p class="mt-5 text-muted">
         I work alongside other professionals so clients get the full picture, not just one piece of it. Let's build something together.
       </p>
@@ -105,7 +105,7 @@ const partners = [
             href={site.booking.url}
             target="_blank"
             rel="noopener"
-            class="ptn-link mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy"
+            class="ptn-link mt-auto pt-4 inline-flex items-center gap-2 text-sm font-bold text-navy"
           >
             Let's partner <i class="fa-solid fa-arrow-right ptn-arrow" aria-hidden="true"></i>
           </a>
@@ -122,14 +122,14 @@ const partners = [
 
 <style>
   .ptn-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .3s ease; }
-  .ptn-card:hover { transform: translateY(-6px); border-color: #C9A24A; box-shadow: 0 24px 50px -20px rgba(15,31,61,.35); }
+  .ptn-card:hover { transform: translateY(-6px); border-color: rgb(var(--color-gold)); box-shadow: 0 24px 50px -20px rgb(var(--color-navy) / .35); }
 
   .ptn-arrow { transition: transform .3s ease; }
   .ptn-link:hover .ptn-arrow { transform: translateX(5px); }
 
   .ptn-bar {
     position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
-    background: linear-gradient(90deg, #C9A24A, #E3C878);
+    background: linear-gradient(90deg, rgb(var(--color-gold)), rgb(var(--color-gold-2)));
     transform: scaleX(0); transform-origin: left;
     transition: transform .5s cubic-bezier(.22,1,.36,1);
   }

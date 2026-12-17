@@ -222,7 +222,7 @@ const contacts = [
     width: 3px;
     border-radius: 3px;
     background: currentColor;
-    color: #E3C878;
+    color: rgb(var(--color-gold-2));
     box-shadow: 0 0 12px currentColor;
   }
 
@@ -233,7 +233,7 @@ const contacts = [
     right: 0;
     width: 2px;
     height: 100%;
-    background: linear-gradient(to bottom, #E3C878, rgba(227, 200, 120, 0.2));
+    background: linear-gradient(to bottom, rgb(var(--color-gold-2)), rgb(var(--color-gold-2) / .2));
     transform-origin: top;
     transform: scaleY(0);
     will-change: transform;
@@ -252,7 +252,7 @@ const contacts = [
 
   /* CTA */
   .book-btn { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-  .book-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(227, 200, 120, 0.55); }
+  .book-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgb(var(--color-gold-2) / .55); }
 
   /* ---------- Mobile ---------- */
   .toggle-icon { position: absolute; transition: opacity 0.25s ease, transform 0.3s ease; }
