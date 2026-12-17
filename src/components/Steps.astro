@@ -27,7 +27,7 @@ const steps = [
 
     <div class="grid gap-10 md:grid-cols-3">
       {steps.map(({title, desc, icon}, index) => (
-        <article class="step-item relative text-center">
+        <article data-reveal class="step-item relative text-center">
 
           <span class="mx-auto flex h-16 w-16 flex-col items-center justify-center rounded-full bg-gold text-navy shadow-sm">
             <i class={`${icon} text-2xl`} aria-hidden="true"></i>
