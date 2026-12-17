@@ -5,6 +5,12 @@ import { site } from "../src/config/site.js";
 
 for (const page of ["index.html", "start/index.html"]) {
   const html = readFileSync(join("dist", page), "utf8");
+  assert.ok(!/watch your inbox|watch for a follow-up by email|checklist (?:was|has been) (?:sent|emailed)/i.test(html),
+    "Do not claim automatic visitor email delivery");
+  if (page === "start/index.html") {
+    assert.ok(html.includes("Your checklist request has been received."), "Lead confirmation should acknowledge receipt only");
+    assert.ok(html.includes("processed through Web3Forms"), "Form must disclose the submission provider");
+  }
   assert.ok(!/fonts\.googleapis\.com|cdnjs\.cloudflare\.com/.test(html), "Remote font load");
   assert.ok(html.includes("site-icon"), "No inline icons rendered");
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);

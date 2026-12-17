@@ -1,6 +1,6 @@
 # Beyond The Finance — refinement and launch tracker
 
-Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first order, balanced animation, Cormorant Garamond + Inter, existing landing layout, mandatory name/email/phone/interest, email follow-up confirmation with Calendly, advanced SEO, existing service areas subject to verification, Vercel production later.
+Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first order, balanced animation, Cormorant Garamond + Inter, existing landing layout, mandatory name/email/phone/interest, on-page submission confirmation with optional Calendly; owner-only lead notifications, advanced SEO, existing service areas subject to verification, Vercel production later.
 
 ## Development milestones (one PR at a time; latest master)
 
@@ -23,16 +23,16 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 
 ### Hosting, environment and domain
 
-- [ ] Create/connect the Vercel project to the repository; review Astro build command, output directory and production branch settings.
-- [ ] Configure `PUBLIC_WEB3FORMS_ACCESS_KEY` in Vercel Preview and Production (actual identifier from the owner's account, never committed). Check spam/abuse controls and use a renewed identifier if needed.
+- [ ] Confirm a host/plan that permits commercial lead generation; Vercel Hobby is non-commercial only. Connect the approved project to the repository and review Astro build command, output directory and production branch settings.
+- [ ] Create/verify Web3Forms form for the approved owner mailbox and leave visitor autoresponder disabled. Configure `PUBLIC_WEB3FORMS_ACCESS_KEY` in approved hosting environments (never committed; separate test form/key recommended). Review spam/abuse controls.
 - [ ] Configure local environment for owner-approved integration testing; use `.env.example` without committing real values.
 - [ ] Confirm actual production URL/domain. Set `PUBLIC_SITE_URL` to its HTTPS origin; verify canonical, sitemap, robots and share metadata. Keep `PUBLIC_ENABLE_INDEXING=false` in Preview; set it to true in Production only after launch approval.
 - [ ] Verify DNS, HTTPS, redirects and preview versus production indexing behavior.
 
 ### Form delivery and booking
 
-- [ ] Test real checklist submissions exclusively on /start/ with owner-approved test details. Verify receipt at the correct mailbox, reply-to, mandatory field validation, and failure/retry behavior.
-- [ ] Confirm the Money Clarity Checklist exists and that the owner can fulfil email follow-ups as promised; no automatic download or delivery is currently implemented.
+- [ ] Submit a fictional test lead on /start/. Verify the provider records all four fields, the owner receives the configured lead notification, no automatic email is sent to the visitor, and mandatory validation and failure/retry behavior work.
+- [ ] Owner supplies/approves the Money Clarity Checklist and confirms how requests will be fulfilled. No PDF is present in the repo and no auto-delivery is implemented; on-page confirmation only acknowledges receipt of the request.
 - [ ] Verify missing-configuration preview (visible fields, disabled submission), successful confirmation, optional Calendly link, and actual booking availability.
 - [ ] Confirm final privacy copy, consent/analytics settings and approved contact information. Do not enable tracking until approved.
 
@@ -57,4 +57,5 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - PR #7: production-domain SEO policy, metadata and social preview — merged to master.
 - PR #8: final local build integrity checks and QA report — development closeout.
 - PR #9: restore compact navigation and continuous marquee, strengthen motion, and route checklist requests to the standalone landing page.
+- PR #10: align lead-capture confirmation with owner-only notification, document Web3Forms setup and launch prerequisites.
 - Subsequent PRs target the latest master and are opened one at a time.
