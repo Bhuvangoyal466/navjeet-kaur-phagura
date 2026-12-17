@@ -13,7 +13,8 @@ Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first or
 - [x] Remove invented public reviews, support explicitly approved authentic reviews and honest fallback content (PR #5 implementation).
 - [x] Optimize photos, fonts, icons and page-specific scripts (locally verified; PR #6).
 - [x] Advanced technical SEO: canonical, sitemap, robots, share metadata, structured data and index policy (locally verified in development, preview and production configurations; PR #7).
-- [ ] Full build and responsive interaction checks on both routes.
+- [x] Clean install, full local build and automated/static smoke checks on both routes (PR #8; 17 tests; see QA_REPORT.md).
+- [ ] Real desktop/mobile browser and assistive technology checks — deferred to final setup; local Chromium executable unavailable.
 
 ## Final deployment and configuration — deliberately deferred
 
@@ -40,7 +41,7 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - [ ] Keep the fallback testimonials section unless authentic reviews, owner/firm approval and written client permissions are available. Check any supplied ratings and attribution.
 - [ ] Owner approves the branded 1200×630 social preview image. Verify absolute Open Graph/Twitter image URLs in live sharing tools.
 - [ ] Review both pages in a real browser on desktop and mobile; keyboard/screen reader navigation, reduced motion, form states, links, image sizing, and no horizontal overflow. Earlier local Chromium could not launch; mocked tests do not replace this check.
-- [ ] Run clean install, all tests, production build and final preview smoke tests. Check SEO metadata, performance, broken links and asset loading.
+- [ ] Repeat clean install, all tests, configured production build and final real-browser preview smoke tests. Review dependency audit, SEO metadata, performance, external links and asset loading. Local clean install and static checks already passed.
 - [ ] Obtain owner approval for production deployment and verify live site and form delivery.
 - [ ] Post-launch: verify Google Search Console ownership, submit sitemap, review indexing and real Core Web Vitals.
 
@@ -52,5 +53,6 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - PR #4: reusable lead forms and honest delivery states — merged to master; live provider and delivery checks deferred to final launch.
 - PR #5: verified-review readiness and non-testimonial fallback — merged to master.
 - PR #6: local fonts, Astro image optimization and build-time icons — merged to master.
-- PR #7: production-domain SEO policy, metadata and social preview — SEO milestone.
+- PR #7: production-domain SEO policy, metadata and social preview — merged to master.
+- PR #8: final local build integrity checks and QA report — development closeout.
 - Subsequent PRs target the latest master and are opened one at a time.
