@@ -1,104 +1,82 @@
 import { site } from "../config/site.js";
+import {
+  leadFields, validateLeadField, normalizePhone, appendLeadAttribution, sendLead,
+} from "../config/lead.js";
 
-const form = document.querySelector("#lead-form");
+for (const form of document.querySelectorAll("[data-lead-form]")) {
+  const card = form.closest("[data-lead-card]");
+  const entry = card.querySelector("[data-lead-entry]");
+  const success = card.querySelector("[data-lead-success]");
+  const title = card.querySelector("[data-lead-success-title]");
+  const error = form.querySelector("[data-lead-error]");
+  const button = form.querySelector("[data-lead-submit]");
+  const originalText = button.textContent;
+  let pending = false;
 
-if (form) {
-    const fields = ["firstName", "email", "phone", "interest"];
-    const errorFor = (id) => document.querySelector(`#${id}-error`);
+  const inputFor = (field) => form.elements.namedItem(field);
+  const validate = (field) => {
+    const input = inputFor(field);
+    const message = validateLeadField(field, input.value);
+    form.querySelector(`[data-error-for="${field}"]`).textContent = message;
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    return !message;
+  };
 
-    const setError = (id, message) => {
-        const input = document.getElementById(id);
-        const error = errorFor(id);
-        if (error) error.textContent = message;
-        input?.setAttribute("aria-invalid", message ? "true" : "false");
-    };
-
-    const validate = (id) => {
-        const input = document.getElementById(id);
-        const value = input?.value.trim() || "";
-        let message = "";
-        if (!value) message = "This field is required.";
-        else if (id === "firstName" && value.length > 60)
-            message = "Please enter a name under 60 characters.";
-        else if (id === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
-            message = "Please enter a valid email address.";
-        else if (id === "phone" && value.replace(/\D/g, "").length !== 10)
-            message = "Please enter a 10-digit mobile number.";
-        setError(id, message);
-        return !message;
-    };
-
-    fields.forEach((id) =>
-        document
-            .getElementById(id)
-            ?.addEventListener("blur", () => validate(id)),
-    );
-
-    const phone = document.getElementById("phone");
-    phone?.addEventListener("input", () => {
-        const digits = phone.value.replace(/\D/g, "").slice(0, 10);
-        if (digits.length === 10)
-            phone.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  for (const field of leadFields) {
+    const input = inputFor(field);
+    input.addEventListener("blur", () => validate(field));
+    input.addEventListener(field === "interest" ? "change" : "input", () => {
+      if (input.getAttribute("aria-invalid") === "true") validate(field);
     });
+  }
 
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
+  form.noValidate = true;
+  button.disabled = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (pending) return;
+    error.classList.add("hidden");
 
-        const invalid = fields.filter((id) => !validate(id));
-        if (invalid.length) {
-            document.getElementById(invalid[0])?.focus();
-            return;
-        }
-        if (document.getElementById("website")?.value) return; // honeypot
+    const invalid = leadFields.filter((field) => !validate(field));
+    if (invalid.length) {
+      inputFor(invalid[0]).focus();
+      return;
+    }
+    if (inputFor("website").value || inputFor("botcheck").checked) return;
 
-        const button = document.getElementById("lead-submit");
-        const error = document.getElementById("lead-error");
-        const originalText = button.textContent;
-        button.disabled = true;
-        button.textContent = "Sending…";
-        error?.classList.add("hidden");
+    const data = new FormData(form);
+    // Do not send the honeypot field or unnecessary personal information.
+    data.delete("website");
+    data.set("firstName", String(data.get("firstName")).trim());
+    data.set("email", String(data.get("email")).trim());
+    data.set("phone", normalizePhone(data.get("phone")));
+    data.set("replyto", data.get("email"));
+    appendLeadAttribution(data, window.location.href);
 
-        const data = new FormData(form); // includes access_key, subject, from_name
-        data.set("replyto", data.get("email"));
-        data.set("pageUrl", window.location.href);
-        const qs = new URLSearchParams(window.location.search);
-        [
-            "utm_source",
-            "utm_medium",
-            "utm_campaign",
-            "utm_content",
-            "src",
-        ].forEach((key) => data.set(key, qs.get(key) || ""));
+    pending = true;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    form.setAttribute("aria-busy", "true");
 
-        try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: { Accept: "application/json" },
-                body: data,
-            });
-            const result = await response.json();
-            if (!response.ok || result.success !== true) {
-                throw new Error(result.message || "Submission failed");
-            }
-
-            document.getElementById("lead-form-wrap")?.classList.add("hidden");
-            document.getElementById("lead-success")?.classList.remove("hidden");
-            document.getElementById("success-title").textContent =
-                `You're in, ${data.get("firstName")}!`;
-
-            const booking = new URL(site.booking.url);
-            booking.searchParams.set("name", data.get("firstName"));
-            booking.searchParams.set("email", data.get("email"));
-            document.getElementById("book-prefilled").href = booking.toString();
-
-            if (site.metaPixelId && window.fbq) window.fbq("track", "Lead");
-            if (site.analyticsId && window.gtag)
-                window.gtag("event", "generate_lead");
-        } catch (err) {
-            console.error(err);
-            error?.classList.remove("hidden");
-            button.disabled = false;
-            button.textContent = originalText;
-        }
-    });
+    try {
+      await sendLead(data);
+      title.textContent = `Thank you, ${data.get("firstName")}!`;
+      entry.classList.add("hidden");
+      success.classList.remove("hidden");
+      form.reset();
+      // Never redirect automatically or append visitor details to the Calendly URL.
+      success.focus();
+      if (site.metaPixelId && window.fbq) window.fbq("track", "Lead");
+      if (site.analyticsId && window.gtag) window.gtag("event", "generate_lead");
+    } catch {
+      // A timeout can occur after delivery; only show a verified success response.
+      error.classList.remove("hidden");
+    } finally {
+      pending = false;
+      button.disabled = false;
+      button.textContent = originalText;
+      form.removeAttribute("aria-busy");
+    }
+  });
 }
