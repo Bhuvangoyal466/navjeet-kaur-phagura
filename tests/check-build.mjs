@@ -36,3 +36,105 @@ assert.ok(assets.some(f => /inter.*\.woff2$/.test(f)));
 assert.ok(assets.some(f => /cormorant.*\.woff2$/.test(f)));
 assert.ok(!assets.some(f => f.endsWith(".woff")));
 console.log("Local WOFF2 fonts verified; no legacy icon/font CDN dependency");
+
+// Static smoke checks complement (not replace) real-browser interaction testing.
+const expectedIndexing = process.argv.find(arg => arg.startsWith("--expect-indexing="))?.split("=")[1];
+const expectedForms = process.argv.find(arg => arg.startsWith("--expect-forms="))?.split("=")[1];
+
+// The generated Astro output has standard HTML attributes; verify only the
+// elements relevant to static integrity. No arbitrary webpage HTML is parsed.
+function tags(html) {
+  const scrubbed = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, match => match.slice(0, match.indexOf(">") + 1))
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+  return [...scrubbed.matchAll(/<([a-zA-Z][\w:-]*)(\s[^<>]*?)?\s*\/?>/g)].map(([, name, rest = ""]) => {
+    const attrs = Object.fromEntries([...rest.matchAll(/([^\s=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g)]
+      .map(([, key, quoted, single, bare]) => [key, quoted ?? single ?? bare ?? ""]));
+    return { name: name.toLowerCase(), attrs };
+  });
+}
+
+function pageFile(path) {
+  const clean = path.split(/[?#]/)[0].replace(/^\//, "");
+  return clean === "" ? "index.html" : clean.endsWith("/") ? clean + "index.html" : clean.includes(".") ? clean : clean + "/index.html";
+}
+
+const routes = {
+  "/": tags(readFileSync("dist/index.html", "utf8")),
+  "/start/": tags(readFileSync("dist/start/index.html", "utf8")),
+};
+let indexed = false;
+let canonicalOrigin = "";
+for (const [route, nodes] of Object.entries(routes)) {
+  const ids = nodes.map(node => node.attrs.id).filter(Boolean);
+  const idSet = new Set(ids);
+  assert.equal(idSet.size, ids.length, `${route}: duplicate IDs`);
+  assert.equal(nodes.filter(node => node.name === "h1").length, 1, `${route}: expected one H1`);
+  assert.ok(nodes.some(node => node.name === "main" && node.attrs.id === "main"), `${route}: main landmark missing`);
+  assert.ok(nodes.some(node => node.name === "a" && node.attrs.href === "#main"), `${route}: skip link missing`);
+
+  for (const { name, attrs } of nodes) {
+    for (const field of ["for", "aria-controls", "aria-describedby", "aria-labelledby"]) {
+      if (attrs[field]) for (const id of attrs[field].split(/\s+/)) assert.ok(idSet.has(id), `${route}: missing ${field} reference ${id}`);
+    }
+    if (name === "a") {
+      const href = attrs.href;
+      if (href?.startsWith("#")) assert.ok(idSet.has(href.slice(1)), `${route}: broken anchor ${href}`);
+      if (href?.startsWith("/") && !href.startsWith("//")) {
+        assert.ok(existsSync(join("dist", pageFile(href))), `${route}: broken local link ${href}`);
+      }
+      assert.ok(!/^javascript:/i.test(href || ""), `${route}: unsafe link`);
+      if (attrs.target === "_blank") assert.match(attrs.rel || "", /\b(noopener|noreferrer)\b/, `${route}: unsafe new-tab link`);
+    }
+    for (const key of ["src", "href"]) {
+      if (attrs[key]?.startsWith("/_astro/")) assert.ok(existsSync(join("dist", attrs[key])), `${route}: missing local asset`);
+    }
+  }
+  const meta = (name) => nodes.find(node => node.name === "meta" && node.attrs.name === name)?.attrs.content;
+  assert.ok(meta("description"), `${route}: missing description`);
+  const robots = meta("robots");
+  assert.ok(robots, `${route}: missing robots meta`);
+  assert.ok(route !== "/start/" || robots.startsWith("noindex"), "Campaign landing page must remain noindex");
+
+  const canonical = nodes.find(node => node.name === "link" && node.attrs.rel === "canonical")?.attrs.href;
+  if (canonical) {
+    const url = new URL(canonical);
+    assert.equal(url.pathname, route);
+    assert.equal(url.protocol, "https:");
+    assert.ok(!url.hostname.includes("placeholder"));
+    if (canonicalOrigin) assert.equal(url.origin, canonicalOrigin);
+    canonicalOrigin = url.origin;
+    assert.ok(nodes.some(node => node.name === "meta" && node.attrs.property === "og:image" && node.attrs.content === url.origin + "/og-image.jpg"));
+  }
+  if (route === "/") {
+    indexed = robots.startsWith("index,");
+    if (expectedIndexing) assert.equal(indexed, expectedIndexing === "on");
+  }
+  const forms = nodes.filter(node => node.name === "form" && "data-lead-form" in node.attrs);
+  if (expectedForms) assert.equal(forms.length, expectedForms === "available" ? 1 : 0);
+  if (forms.length) {
+    assert.equal(forms.length, 1, `${route}: duplicate forms`);
+    const required = nodes.filter(node => ["input", "select"].includes(node.name) && "required" in node.attrs).map(node => node.attrs.name).sort();
+    assert.deepEqual(required, ["email", "firstName", "interest", "phone"]);
+    for (const field of required) {
+      const input = nodes.find(node => node.attrs.name === field && ["input", "select"].includes(node.name));
+      assert.ok(nodes.some(node => node.name === "label" && node.attrs.for === input.attrs.id), `${route}: field missing label`);
+    }
+  } else {
+    assert.ok(nodes.some(node => "data-lead-unavailable" in node.attrs), `${route}: no configuration fallback`);
+    assert.ok(!nodes.some(node => node.attrs.name === "access_key"), `${route}: unconfigured identifier present`);
+  }
+  console.log(`${route}: landmarks, navigation targets, accessibility ID references, local links and lead-form state verified`);
+}
+
+const robots = readFileSync("dist/robots.txt", "utf8");
+assert.ok(robots.includes("Allow: /"));
+assert.ok(existsSync("dist/og-image.jpg"));
+assert.equal(existsSync("dist/sitemap-index.xml"), indexed);
+if (indexed) {
+  assert.ok(canonicalOrigin);
+  assert.ok(robots.includes(canonicalOrigin + "/sitemap-index.xml"));
+  const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
+  assert.ok(sitemap.includes(canonicalOrigin + "/"));
+  assert.ok(!sitemap.includes("/start/"));
+} else assert.ok(!robots.includes("Sitemap:"));
+console.log("Pre-launch/production indexing integrity and social preview asset verified");

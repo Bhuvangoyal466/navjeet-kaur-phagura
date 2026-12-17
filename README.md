@@ -301,3 +301,11 @@ noindex to protect private content; use private preview access if required.
 
 At final setup verify the actual domain, live robots and sitemap, social image,
 indexing and Search Console. No deployment was made during this work.
+
+
+### Final pre-launch quality checks
+
+See [QA_REPORT.md](./QA_REPORT.md) for verified local checks, repeatable
+commands, preview/production smoke-check flags and the remaining browser/owner
+acceptance checklist. Local build integrity checks are not a substitute for a
+real desktop/mobile preview and live provider delivery verification.
