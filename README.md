@@ -232,7 +232,7 @@ no visitor details are appended to the booking URL.
 1. Copy `.env.example` to `.env` for local development and set
    `PUBLIC_WEB3FORMS_ACCESS_KEY` to the form identifier from your Web3Forms account.
 2. In Vercel, set the same variable for the appropriate Preview and Production
-   environments before merging this feature or deploying a new build.
+   environments before the final deployment. Development PRs may merge before Vercel is configured.
 3. Verify form submission and email receipt with an owner-approved test; verify
    that the checklist can be provided as promised. If the variable is absent or
    invalid, both pages present an email and booking fallback instead of collecting
@@ -246,3 +246,22 @@ and use a newly issued identifier if the old one has been abused. No live
 notification is sent by the automated tests.
 
 Run the lead validation and transport tests with `npm test`.
+
+
+### Client testimonials
+
+The home and landing pages use the same component and publish only entries from
+`src/config/reviews.js` explicitly approved for publication. The default list is
+empty and shows an editorial “What to expect from a conversation” section, not
+fabricated client quotations, ratings, or social proof. Add an authentic review
+only after confirming the exact quotation, written consent, allowed attribution
+and any firm/compliance approval. Do not commit private consent documents.
+Provide a numeric rating only if the reviewer actually supplied one. Do not add
+review or aggregate-rating schema unless independently verified and applicable.
+
+### Deployment and setup
+
+Code merges into master are development milestones, not authorization to launch.
+Vercel project setup, environment configuration and live testing are intentionally
+deferred. See [the refinement and launch tracker](REFINEMENT_CHECKLIST.md) for
+the complete final deployment checklist.

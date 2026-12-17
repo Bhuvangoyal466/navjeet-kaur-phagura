@@ -1,26 +1,53 @@
-# Beyond The Finance — refinement tracker
+# Beyond The Finance — refinement and launch tracker
 
 Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first order, balanced animation, Cormorant Garamond + Inter, existing landing layout, mandatory name/email/phone/interest, email follow-up confirmation with Calendly, advanced SEO, existing service areas subject to verification, Vercel production later.
 
-## Milestones (one PR at a time; owner approves production deployment)
+## Development milestones (one PR at a time; latest master)
+
 - [x] Audit existing repository.
 - [x] Apply approved Royal Blue & Antique Gold palette (#12233F, #315B82, #C39B4A, #E4CF9C, #F7F5EF); accessible darker gold for small text.
 - [x] Refine editorial typography, hero, cards, responsive statistics and consistent token usage.
 - [x] Reorder homepage around the visitor journey, retaining the existing sections.
 - [x] Navigation, accessibility and unified scroll effects.
-- [x] Reusable lead form, mandatory field validation, optional Calendly booking, honest email follow-up copy (locally verified).
-- [ ] Configure the Web3Forms public form identifier in Vercel before merging/deploying; verify delivery and checklist fulfilment.
-- [ ] Remove invented public reviews, support owner-approved authentic reviews and fallback content.
+- [x] Reusable lead form, mandatory field validation, optional Calendly booking, honest email follow-up copy (locally verified; PR #4 merged).
+- [x] Remove invented public reviews, support explicitly approved authentic reviews and honest fallback content (PR #5 implementation).
 - [ ] Optimize photos, fonts, icons and page-specific scripts.
 - [ ] Advanced technical SEO: canonical, sitemap, robots, share metadata, structured data and index policy.
-- [ ] Build and responsive interaction checks on both routes.
-- [ ] Owner verification: authorized service areas, professional claims, accurate numbers, real testimonial permissions, and checklist email fulfillment.
-- [ ] Owner verification: Search Console, real form delivery and live Core Web Vitals after release.
-- [ ] Production merge/deployment only when owner authorizes.
+- [ ] Full build and responsive interaction checks on both routes.
 
-## Review
+## Final deployment and configuration — deliberately deferred
+
+The owner confirmed that no Vercel project has been created yet. Development PRs can merge to master; **do not initiate production deployment until the owner authorizes launch**. These tasks must be completed or explicitly accepted by the owner before going live.
+
+### Hosting, environment and domain
+
+- [ ] Create/connect the Vercel project to the repository; review Astro build command, output directory and production branch settings.
+- [ ] Configure `PUBLIC_WEB3FORMS_ACCESS_KEY` in Vercel Preview and Production (actual identifier from the owner's account, never committed). Check spam/abuse controls and use a renewed identifier if needed.
+- [ ] Configure local environment for owner-approved integration testing; use `.env.example` without committing real values.
+- [ ] Confirm actual production URL/domain; update canonical, sitemap, robots and share metadata with the final domain.
+- [ ] Verify DNS, HTTPS, redirects and preview versus production indexing behavior.
+
+### Form delivery and booking
+
+- [ ] Test real checklist submissions on both / and /start with owner-approved test details. Verify receipt at the correct mailbox, reply-to, mandatory field validation, and failure/retry behavior.
+- [ ] Confirm the Money Clarity Checklist exists and that the owner can fulfil email follow-ups as promised; no automatic download or delivery is currently implemented.
+- [ ] Verify missing-configuration fallback, successful confirmation, optional Calendly link, and actual booking availability.
+- [ ] Confirm final privacy copy, consent/analytics settings and approved contact information. Do not enable tracking until approved.
+
+### Content, compliance and final quality
+
+- [ ] Owner confirms authorized service areas, professional title/affiliation and permissible claims; verify all displayed community and client numbers.
+- [ ] Keep the fallback testimonials section unless authentic reviews, owner/firm approval and written client permissions are available. Check any supplied ratings and attribution.
+- [ ] Review both pages in a real browser on desktop and mobile; keyboard/screen reader navigation, reduced motion, form states, links, image sizing, and no horizontal overflow. Earlier local Chromium could not launch; mocked tests do not replace this check.
+- [ ] Run clean install, all tests, production build and final preview smoke tests. Check SEO metadata, performance, broken links and asset loading.
+- [ ] Obtain owner approval for production deployment and verify live site and form delivery.
+- [ ] Post-launch: verify Google Search Console ownership, submit sitemap, review indexing and real Core Web Vitals.
+
+## PR history
+
 - PR #1: design system and homepage layout — merged to master.
 - PR #2: navigation — merged to the original design feature branch.
 - PR #3: corrective navigation milestone — merged to master.
-- PR #4: reusable lead forms and honest delivery states — configured provider and real delivery verification pending.
+- PR #4: reusable lead forms and honest delivery states — merged to master; live provider and delivery checks deferred to final launch.
+- PR #5: verified-review readiness and non-testimonial fallback — review branch.
 - Subsequent PRs target the latest master and are opened one at a time.
