@@ -9,7 +9,7 @@ for (const page of ["index.html", "start/index.html"]) {
     "Do not claim automatic visitor email delivery");
   if (page === "start/index.html") {
     assert.ok(html.includes("Your checklist request has been received."), "Lead confirmation should acknowledge receipt only");
-    assert.ok(html.includes("processed through Web3Forms"), "Form must disclose the submission provider");
+    assert.ok(html.includes("processed to handle your request"), "Form must disclose data processing");
   }
   assert.ok(!/fonts\.googleapis\.com|cdnjs\.cloudflare\.com/.test(html), "Remote font load");
   assert.ok(html.includes("site-icon"), "No inline icons rendered");
@@ -47,7 +47,6 @@ assert.ok(!assets.some(f => f.endsWith(".woff")));
 console.log("Local WOFF2 fonts verified; no legacy icon/font CDN dependency");
 assert.match(builtCss, /animation:marquee-scroll[^;{}]*linear infinite/, "Marquee must animate continuously");
 assert.match(builtCss, /translate(?:X)?\(-50%\)/, "Marquee must loop exactly one of the two groups");
-assert.match(builtCss, /animation-play-state:paused/, "Marquee pause control needs CSS support");
 assert.match(builtCss, /prefers-reduced-motion/, "Motion preference support missing");
 assert.match(builtCss, /reveal-pending/, "Scroll reveal styles missing");
 
@@ -131,7 +130,7 @@ for (const [route, nodes] of Object.entries(routes)) {
     assert.ok(!nodes.some(node => node.attrs.id === "rail-toggle"), "Old pin control must not return");
     assert.equal(nodes.filter(node => node.name === "a" && "data-nav-link" in node.attrs).length, 10, "Five navigation links in desktop and mobile menu");
     assert.equal(nodes.filter(node => node.attrs.class?.split(" ").includes("marquee-group")).length, 2, "Two identical marquee groups required");
-    assert.ok(nodes.some(node => "data-marquee-toggle" in node.attrs));
+    assert.ok(!nodes.some(node => "data-marquee-toggle" in node.attrs), "Marquee must have no pause control");
   } else {
     assert.equal(forms.length, 1, "Landing page must always show its form");
     const configured = forms[0].attrs["data-configured"] === "true";

@@ -15,7 +15,7 @@ const seo = resolveSeoSettings({
 
 export default defineConfig({
   site: seo.origin || undefined,
-  trailingSlash: "always",
+  trailingSlash: "ignore",
   integrations: [
     tailwind(),
     ...(seo.indexing ? [sitemap({ filter: (page) => new URL(page).pathname === "/" })] : []),
