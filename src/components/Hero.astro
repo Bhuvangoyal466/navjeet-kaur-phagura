@@ -6,7 +6,7 @@ import { site } from "../config/site.js";
 ---
 <section id="top" class="relative flex items-center overflow-hidden hero-panel pb-20 pt-28 text-white lg:min-h-[calc(100svh-48px)] lg:py-16">
   <div class="container-site grid items-center gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
-    <div class="hero-copy relative z-10">
+    <div data-enter class="hero-copy relative z-10">
       <p class="eyebrow mb-6 text-gold-2">{site.name} <span class="mx-2 text-white/40">·</span> Financial Consultant</p>
       <h1 class="max-w-3xl">Clarity <em class="font-semibold text-gold-2">beyond</em> the numbers.</h1>
 
@@ -25,12 +25,12 @@ import { site } from "../config/site.js";
 
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a class="btn btn-primary" href={site.booking.url} target="_blank" rel="noopener">{site.booking.label}</a>
-        <a class="btn btn-outline" href="#checklist">Get the free Money Clarity Checklist</a>
+        <a class="btn btn-outline" href="/start/">Get the free Money Clarity Checklist</a>
       </div>
       <p class="mt-8 text-sm tracking-wide text-white/65">{site.motto}</p>
     </div>
 
-    <div class="hero-visual relative mx-auto w-full max-w-[430px] lg:justify-self-end">
+    <div data-enter class="hero-visual relative mx-auto w-full max-w-[430px] lg:justify-self-end">
       <div class="absolute -inset-5 rounded-[48%_48%_24px_24px] bg-gradient-to-br from-gold/20 to-navy-2 blur-xl"></div>
       <div class="relative aspect-[4/5] overflow-hidden rounded-[48%_48%_22px_22px] border border-gold-2/70 bg-navy-2 shadow-2xl">
         <Image src={portrait} widths={[400, 640, 900]} sizes="(min-width: 470px) 430px, calc(100vw - 40px)" format="webp" quality={82} loading="eager" decoding="async" alt="Navjeet Kaur Phagura, financial consultant" width={640} height={843} fetchpriority="high" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />

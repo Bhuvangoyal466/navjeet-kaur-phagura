@@ -63,7 +63,7 @@ const partners = [
   <div class="container-site">
 
     <!-- Part 1: incorporated business owners -->
-    <div class="mx-auto max-w-2xl text-center">
+    <div data-reveal class="mx-auto max-w-2xl text-center">
       <p class="eyebrow text-gold-ink">For Incorporated Business Owners</p>
       <h2 class="mt-4 text-navy">Your business and your personal plan, working as one</h2>
       <p class="mt-5 text-muted">
@@ -74,7 +74,7 @@ const partners = [
 
     <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {strategies.map(s =>
-        <article data-reveal class="ptn-reveal rounded-2xl border border-line bg-cream p-6 transition hover:-translate-y-1 hover:border-gold">
+        <article data-reveal class="ptn-reveal rounded-2xl border border-line bg-cream p-6">
           <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy text-lg text-gold-2">
             <Icon class={s.icon} aria-hidden="true" />
           </span>
@@ -122,7 +122,7 @@ const partners = [
 </section>
 
 <style>
-  .ptn-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .3s ease; }
+  .ptn-card { transition: opacity .7s ease var(--reveal-delay, 0ms), translate .7s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms), transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .3s ease; }
   .ptn-card:hover { transform: translateY(-6px); border-color: rgb(var(--color-gold)); box-shadow: 0 24px 50px -20px rgb(var(--color-navy) / .35); }
 
   .ptn-arrow { transition: transform .3s ease; }

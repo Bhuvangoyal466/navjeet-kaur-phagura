@@ -13,10 +13,12 @@ function setup() {
       entry.target.classList.remove("reveal-pending");
       observer.unobserve(entry.target);
     }
-  }, { rootMargin: "0px 0px 80px", threshold: 0 });
+  }, { rootMargin: "0px 0px -5% 0px", threshold: 0 });
   for (const element of elements) {
     // The content visible at page load is never hidden, especially the hero/LCP.
     if (element.getBoundingClientRect().top > innerHeight) {
+      const siblings = [...element.parentElement.children].filter(node => node.hasAttribute("data-reveal"));
+      element.style.setProperty("--reveal-delay", `${(siblings.indexOf(element) % 4) * 55}ms`);
       element.classList.add("reveal-pending");
       observer.observe(element);
     }

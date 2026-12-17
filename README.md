@@ -217,13 +217,16 @@ npm install
 npm run dev
 ```
 
-The website can then be opened using the local address shown by the development command.
+The website can then be opened using the local address shown by the development command. The standalone landing page is at the same address followed by `/start/`.
 
 
 ### Checklist request configuration
 
-Both the homepage and /start share a single lead form component. It requires a
-first name, email, Canadian/US phone number (10 digits or +1), and an interest.
+The separate campaign landing page at `/start/` is the only checklist lead form.
+Every homepage checklist request links there; booking buttons still open Calendly
+directly. The form requires a first name, email, Canadian/US phone number
+(10 digits or +1), and an interest. To preview it locally, open the development
+server address (normally `http://localhost:4321`) with `/start/` appended.
 A success message appears only after Web3Forms confirms submission. It confirms
 a request, not an automatically delivered checklist. Email delivery of the
 resource remains the owner's responsibility. Calendly booking is optional and
@@ -235,8 +238,9 @@ no visitor details are appended to the booking URL.
    environments before the final deployment. Development PRs may merge before Vercel is configured.
 3. Verify form submission and email receipt with an owner-approved test; verify
    that the checklist can be provided as promised. If the variable is absent or
-   invalid, both pages present an email and booking fallback instead of collecting
-   details or pretending a submission succeeded.
+   invalid, the landing page still displays its form for visual preview, but
+   disables submission and cannot send the visitor’s details. There is no
+   checklist email fallback.
 
 Web3Forms intentionally uses a public form identifier in its browser-side API;
 it is not a private server credential. See its [API reference](https://docs.web3forms.com/getting-started/api-reference)

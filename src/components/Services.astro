@@ -48,7 +48,7 @@ const services = [
 
 <section id="services" class="section-pad bg-cream">
   <div class="container-site">
-    <div class="mx-auto max-w-2xl text-center">
+    <div data-reveal class="mx-auto max-w-2xl text-center">
       <p class="eyebrow text-gold-ink">What I Offer</p>
       <h2 class="mt-4 text-navy">Eight ways I can help. <em class="font-semibold text-gold-ink">One plan</em> that fits you.</h2>
       <p class="mt-5 text-muted">
@@ -90,8 +90,8 @@ const services = [
 </section>
 
 <style>
-  .svc-card { overflow: hidden; transition: background-color .4s ease, border-color .3s ease, opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
-  .svc-card:hover { background: rgb(var(--color-navy)); border-color: rgb(var(--color-navy)); }
+  .svc-card { overflow: hidden; transition: background-color .4s ease, border-color .3s ease, opacity .7s ease var(--reveal-delay, 0ms), translate .7s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms), transform .3s ease, box-shadow .3s ease; }
+  .svc-card:hover { background: rgb(var(--color-navy)); border-color: rgb(var(--color-navy)); transform: translateY(-5px); box-shadow: 0 24px 48px -20px rgb(var(--color-navy) / .35); }
   .svc-card:hover .svc-title,
   .svc-card:hover .svc-link { color: #fff; }
   .svc-card:hover .svc-text { color: rgba(255,255,255,.72); }

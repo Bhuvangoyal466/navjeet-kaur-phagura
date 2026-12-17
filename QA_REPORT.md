@@ -7,8 +7,8 @@
 | Reproducible installation | Pass | Fresh archived source tree: `npm ci --offline --no-audit --no-fund` installed dependencies from the locked versions; then tests/build passed. |
 | Automated tests | Pass | 17 tests: form validation, mocked form state/retry/timeout, authentic-review publication policy and SEO settings. |
 | Production static build | Pass | Astro generated the homepage, campaign landing page and robots.txt; optimized source portraits generated as WebP. |
-| Unconfigured build | Pass | Both pages noindex, no placeholder canonical or sitemap; email/booking fallback shown when Web3Forms is absent. |
-| Configured preview simulation | Pass | With a reserved .test origin and non-live form identifier, both routes rendered required form fields; preview remained noindex and had no sitemap despite the indexing flag. |
+| Unconfigured build | Pass | Both pages noindex, no placeholder canonical or sitemap; landing form visible with submission disabled when Web3Forms is absent; homepage checklist links go to /start/. |
+| Configured preview simulation | Pass | With a reserved .test origin and non-live form identifier, only the landing route rendered the four required form fields; preview remained noindex and had no sitemap despite the indexing flag. |
 | Configured production simulation | Pass | Same test-only configuration with production mode: only homepage indexable, campaign page noindex, correct canonical and sitemap, linked schema and share image. |
 | Static HTML integrity | Pass | Both pages: one H1, main landmark, skip link, unique IDs, valid anchor/ARIA/label targets, local links/assets and new-tab rel attributes. |
 | Asset optimization | Pass | Responsive local WebP, dimensions and loading attributes, local WOFF2, inline SVG icons; no remote font stylesheets. |
@@ -50,9 +50,9 @@ A Chromium executable was not available in the development environment. Run thes
 | Scope | Acceptance criteria |
 | --- | --- |
 | Homepage and /start | View at approx. 360px, 390px, 768px, 1024px and 1440px; no horizontal overflow, clipped or overlapping text, obstructed CTA, or broken portrait crops. |
-| Navigation | Desktop side rail hover/pin and active-section highlight; mobile menu open/close, Escape, Tab/Shift+Tab, correct focus, scroll lock, target anchor and sticky CTA behavior. |
-| Accessibility and motion | Visible keyboard focus, accessible names, native FAQ expansion, readable contrasts, reduced-motion behavior, screen reader landmarks/labels. |
-| Forms | Real approved submission on both routes, required-field focus, invalid email/phone/interest, sending/error/retry and success state; no duplicate submission or forced redirect; confirm actual notification and checklist follow-up. |
+| Navigation | Desktop side rail hover/focus and active-section highlight; no normal-height scrollbar; mobile menu open/close, Escape, Tab/Shift+Tab, correct focus, scroll lock, target anchor and sticky CTA behavior. |
+| Accessibility and motion | Visible keyboard focus, accessible names, seamless marquee loop with pause/resume, hover and scroll reveal effects, native FAQ expansion, readable contrasts, reduced-motion behavior, screen reader landmarks/labels. |
+| Forms | Check all homepage checklist links open /start/ while booking remains direct; real approved submission on /start/, required-field focus, invalid email/phone/interest, sending/error/retry and success state; no duplicate submission or forced redirect; confirm actual notification and checklist follow-up. |
 | External links | Calendly booking, email, telephone, Instagram, LinkedIn and source-review links open as expected. |
 | Production | Correct real canonical URL/domain and Indexing settings, sitemap only homepage, robots and OG/Twitter image reachable, live privacy/claims and service scopes approved; dependency audit reviewed. |
 | Launch | Owner explicitly approves production deployment; test HTTPS and preview before release, then verify live submissions, Search Console and post-launch Core Web Vitals. |

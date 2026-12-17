@@ -3,15 +3,56 @@ import Icon from "./Icon.astro";
 const areas = ["Ontario", "British Columbia", "Alberta", "Manitoba", "Saskatchewan", "Nova Scotia", "And more"];
 ---
 <section id="service-areas" class="service-areas bg-navy text-white" aria-label="Service areas">
-  <div class="service-area-track" tabindex="0" aria-label="Service areas, scroll to see all">
-    <span class="inline-flex items-center gap-2 font-semibold text-gold-2"><Icon class="fa-solid fa-earth-americas" aria-hidden="true" />Serving clients across Canada &amp; the USA</span>
-    {areas.map(area => <span class="area-item"><span class="area-dot" aria-hidden="true"></span>{area}</span>)}
+  <div class="marquee-viewport" tabindex="0" aria-label="Service areas">
+    <div class="marquee-track">
+      {[0, 1].map(copy => (
+        <ul class:list={["marquee-group", { "marquee-copy": copy === 1 }]} aria-hidden={copy === 1 ? "true" : undefined}>
+          <li class="inline-flex items-center gap-2 font-semibold text-gold-2"><Icon class="fa-solid fa-earth-americas" aria-hidden="true" />Serving clients across Canada &amp; the USA</li>
+          {areas.map(area => <li class="area-item"><span class="area-dot" aria-hidden="true"></span>{area}</li>)}
+        </ul>
+      ))}
+    </div>
   </div>
+  <button type="button" class="marquee-toggle" data-marquee-toggle hidden aria-label="Pause service areas animation" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
 </section>
 <style>
-  .service-areas { border-bottom: 1px solid rgb(255 255 255 / .12); }
-  .service-area-track { display: flex; align-items: center; gap: 1.5rem; min-height: 48px; overflow-x: auto; padding-inline: 20px; font-size: .8rem; white-space: nowrap; scrollbar-width: thin; scrollbar-color: rgb(var(--color-gold-2) / .45) transparent; }
-  .service-area-track:focus-visible { outline-offset: -3px; }
+  .service-areas { display: flex; align-items: stretch; min-height: 48px; border-bottom: 1px solid rgb(255 255 255 / .12); }
+  .marquee-viewport { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+  .marquee-track { display: flex; width: max-content; }
+  .marquee-group { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-around; gap: 1.5rem; min-width: 100vw; min-height: 48px; padding-inline: .75rem; font-size: .8rem; white-space: nowrap; margin: 0; list-style: none; }
+  .marquee-copy { display: none; }
   .area-item { display: flex; align-items: center; gap: 1rem; color: rgb(255 255 255 / .84); }
   .area-dot { height: 5px; width: 5px; border-radius: 50%; background: rgb(var(--color-gold)); }
+  .marquee-toggle { flex: 0 0 40px; color: rgb(var(--color-gold-2)); background: rgb(var(--color-navy)); border-left: 1px solid rgb(255 255 255 / .13); transition: background .2s ease; font-weight: 700; }
+  .marquee-toggle:hover { background: rgb(var(--color-navy-2)); }
+  .marquee-toggle:focus-visible, .marquee-viewport:focus-visible { outline-offset: -3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .service-areas[data-marquee-ready] .marquee-viewport { overflow: hidden; }
+    .service-areas[data-marquee-ready] .marquee-copy { display: flex; }
+    .service-areas[data-marquee-ready] .marquee-track { animation: marquee-scroll 32s linear infinite; }
+    .service-areas[data-marquee-paused] .marquee-track { animation-play-state: paused; }
+  }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-toggle { display: none; } }
 </style>
+<script>
+  const banner = document.querySelector("#service-areas");
+  const viewport = banner?.querySelector(".marquee-viewport");
+  const toggle = banner?.querySelector("[data-marquee-toggle]");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (banner && viewport instanceof HTMLElement && toggle instanceof HTMLButtonElement) {
+    const syncPreference = () => {
+      banner.toggleAttribute("data-marquee-ready", !motion.matches);
+      viewport.tabIndex = motion.matches ? 0 : -1;
+      toggle.hidden = motion.matches;
+    };
+    syncPreference();
+    motion.addEventListener("change", syncPreference);
+    toggle.addEventListener("click", () => {
+      const paused = banner.toggleAttribute("data-marquee-paused");
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.setAttribute("aria-label", paused ? "Resume service areas animation" : "Pause service areas animation");
+      toggle.querySelector("span")!.textContent = paused ? "▶" : "Ⅱ";
+    });
+  }
+</script>

@@ -122,9 +122,11 @@ h3 {
     font-weight: 700;
     text-decoration: none;
     transition:
-        transform 0.15s ease,
-        background 0.15s ease,
-        border-color 0.15s ease;
+        transform .28s cubic-bezier(.22,1,.36,1),
+        background .28s ease,
+        color .28s ease,
+        box-shadow .28s ease,
+        border-color .28s ease;
 }
 .side-rule {
   display: block;
@@ -138,17 +140,33 @@ h3 {
     background: rgb(var(--color-gold));
     color: rgb(var(--color-navy));
 }
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
     background: rgb(var(--color-gold-2));
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px -8px rgb(var(--color-gold) / .65);
 }
 .btn-outline {
     border: 1px solid currentColor;
     color: inherit;
 }
-.btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
+.btn-outline:hover { background: rgb(var(--color-navy)); color: white; transform: translateY(-3px); }
+.bg-navy .btn-outline:hover, .bg-navy-2 .btn-outline:hover, .hero-panel .btn-outline:hover {
+    background: rgb(255 255 255 / .13); color: rgb(var(--color-gold-2)); border-color: rgb(var(--color-gold-2));
 }
+.btn:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.btn .site-icon { transition: transform .28s ease; }
+.btn:hover:not(:disabled) .site-icon { transform: translateX(2px); }
+footer a:not(.btn), .about-copy a, .hero-copy a:not(.btn) {
+    transition: color .25s ease, text-decoration-color .25s ease;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+footer a:not(.btn):hover, .about-copy a:hover, .hero-copy a:not(.btn):hover {
+    color: rgb(var(--color-gold-2)); text-decoration: underline;
+}
+.form-control { transition: border-color .22s ease, box-shadow .22s ease; }
+.form-control:hover { border-color: rgb(var(--color-gold)); }
+.form-control:focus { border-color: rgb(var(--color-gold)); box-shadow: 0 0 0 3px rgb(var(--color-gold) / .16); }
 :focus-visible {
     outline: 3px solid rgb(var(--color-navy-2));
     outline-offset: 3px;
@@ -197,21 +215,40 @@ h3 {
 .landing-panel {
     background: radial-gradient(ellipse at top right, rgb(var(--color-navy-2)), rgb(var(--color-navy)) 70%);
 }
-.btn:disabled { opacity: .65; cursor: wait; transform: none; }
+.btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+.btn[disabled][aria-busy="true"], form[aria-busy="true"] .btn:disabled { cursor: wait; }
 :where(h2, h3) { overflow-wrap: break-word; }
 
-/* One shared, non-blocking scroll reveal. No animation is required to read content. */
+/* Scroll reveals are independent of the hover transform, so both work together. */
 [data-reveal] {
     opacity: 1;
-    transform: translateY(0);
-    transition: opacity .48s ease, transform .48s cubic-bezier(.22, 1, .36, 1);
+    translate: 0 0;
+    transition: opacity .7s ease var(--reveal-delay, 0ms),
+        translate .7s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+        transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
-[data-reveal].reveal-pending {
-    opacity: 0;
-    transform: translateY(14px);
+[data-reveal].reveal-pending { opacity: 0; translate: 0 26px; }
+[data-reveal]:focus-within { opacity: 1; translate: none; transition-delay: 0ms; }
+@media (hover: hover) and (pointer: fine) {
+    .path-card:hover, .ptn-reveal:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 22px 42px -20px rgb(var(--color-navy) / .30);
+        border-color: rgb(var(--color-gold));
+    }
+    .path-icon { transition: transform .3s ease; }
+    .path-card:hover .path-icon { transform: rotate(-6deg) scale(1.07); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-enter] { animation: hero-enter .8s cubic-bezier(.22, 1, .36, 1) both; }
+    .hero-visual, #checklist[data-enter] { animation-delay: .12s; }
+}
+@keyframes hero-enter {
+    from { opacity: .82; translate: 0 15px; }
+    to { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-    [data-reveal].reveal-pending { opacity: 1; transform: none; }
+    [data-reveal].reveal-pending { opacity: 1; translate: none; }
+    .btn:hover, .path-card:hover, .ptn-reveal:hover { transform: none; }
 }
 @media (min-width: 1024px) {
     html { scroll-padding-top: 1.5rem; }

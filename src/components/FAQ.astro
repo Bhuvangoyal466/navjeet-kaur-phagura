@@ -2,13 +2,16 @@
 import { faqItems } from "../config/site.js";
 ---
 <section id="faq" class="section-pad bg-cream">
-  <div class="container-site max-w-3xl"><div class="mb-12 text-center"><p class="eyebrow text-gold-ink">Good to know</p><h2 class="mt-4 text-navy">A few questions, answered.</h2></div>
-    <div class="divide-y divide-line border-y border-line">{faqItems.map(([q,a])=><details class="faq-item group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold text-navy"><span>{q}</span><span class="faq-icon text-2xl text-gold-ink" aria-hidden="true"></span></summary><p class="max-w-2xl pt-4 pr-8 text-muted">{a}</p></details>)}</div>
+  <div class="container-site max-w-3xl"><div data-reveal class="mb-12 text-center"><p class="eyebrow text-gold-ink">Good to know</p><h2 class="mt-4 text-navy">A few questions, answered.</h2></div>
+    <div class="divide-y divide-line border-y border-line">{faqItems.map(([q,a])=><details data-reveal class="faq-item group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold text-navy"><span>{q}</span><span class="faq-icon text-2xl text-gold-ink" aria-hidden="true"></span></summary><p class="max-w-2xl pt-4 pr-8 text-muted">{a}</p></details>)}</div>
   </div>
 </section>
 <style>
   .faq-icon::before { content: "+"; }
   details[open] .faq-icon::before { content: "−"; }
   summary::-webkit-details-marker { display: none; }
-  summary { border-radius: 5px; min-height: 44px; }
+  summary { border-radius: 5px; min-height: 44px; transition: color .25s ease; }
+  summary:hover { color: rgb(var(--color-gold-ink)); }
+  details[open] > p { animation: answer-in .3s ease-out; }
+  @keyframes answer-in { from { opacity: .5; translate: 0 -5px; } to { opacity: 1; translate: none; } }
 </style>

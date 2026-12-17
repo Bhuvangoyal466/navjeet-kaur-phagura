@@ -14,6 +14,7 @@ Approved: premium editorial, hybrid desktop rail/mobile header, visitor-first or
 - [x] Optimize photos, fonts, icons and page-specific scripts (locally verified; PR #6).
 - [x] Advanced technical SEO: canonical, sitemap, robots, share metadata, structured data and index policy (locally verified in development, preview and production configurations; PR #7).
 - [x] Clean install, full local build and automated/static smoke checks on both routes (PR #8; 17 tests; see QA_REPORT.md).
+- [x] Restore simpler five-section rail from the earlier design, continuous service-area marquee with pause control, clearer motion, and a single checklist funnel at /start/; direct booking remains separate.
 - [ ] Real desktop/mobile browser and assistive technology checks — deferred to final setup; local Chromium executable unavailable.
 
 ## Final deployment and configuration — deliberately deferred
@@ -30,9 +31,9 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 
 ### Form delivery and booking
 
-- [ ] Test real checklist submissions on both / and /start with owner-approved test details. Verify receipt at the correct mailbox, reply-to, mandatory field validation, and failure/retry behavior.
+- [ ] Test real checklist submissions exclusively on /start/ with owner-approved test details. Verify receipt at the correct mailbox, reply-to, mandatory field validation, and failure/retry behavior.
 - [ ] Confirm the Money Clarity Checklist exists and that the owner can fulfil email follow-ups as promised; no automatic download or delivery is currently implemented.
-- [ ] Verify missing-configuration fallback, successful confirmation, optional Calendly link, and actual booking availability.
+- [ ] Verify missing-configuration preview (visible fields, disabled submission), successful confirmation, optional Calendly link, and actual booking availability.
 - [ ] Confirm final privacy copy, consent/analytics settings and approved contact information. Do not enable tracking until approved.
 
 ### Content, compliance and final quality
@@ -40,7 +41,7 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - [ ] Owner confirms authorized service areas, professional title/affiliation and permissible claims; verify all displayed community and client numbers.
 - [ ] Keep the fallback testimonials section unless authentic reviews, owner/firm approval and written client permissions are available. Check any supplied ratings and attribution.
 - [ ] Owner approves the branded 1200×630 social preview image. Verify absolute Open Graph/Twitter image URLs in live sharing tools.
-- [ ] Review both pages in a real browser on desktop and mobile; keyboard/screen reader navigation, reduced motion, form states, links, image sizing, and no horizontal overflow. Earlier local Chromium could not launch; mocked tests do not replace this check.
+- [ ] Review both pages in a real browser on desktop and mobile; keyboard/screen reader navigation, reduced motion, seamless marquee animation and pause/resume, hover and reveal animations, compact desktop rail, form states, links, image sizing, and no horizontal overflow. Earlier local Chromium could not launch; mocked tests do not replace this check.
 - [ ] Repeat clean install, all tests, configured production build and final real-browser preview smoke tests. Review dependency audit, SEO metadata, performance, external links and asset loading. Local clean install and static checks already passed.
 - [ ] Obtain owner approval for production deployment and verify live site and form delivery.
 - [ ] Post-launch: verify Google Search Console ownership, submit sitemap, review indexing and real Core Web Vitals.
@@ -55,4 +56,5 @@ The owner confirmed that no Vercel project has been created yet. Development PRs
 - PR #6: local fonts, Astro image optimization and build-time icons — merged to master.
 - PR #7: production-domain SEO policy, metadata and social preview — merged to master.
 - PR #8: final local build integrity checks and QA report — development closeout.
+- PR #9: restore compact navigation and continuous marquee, strengthen motion, and route checklist requests to the standalone landing page.
 - Subsequent PRs target the latest master and are opened one at a time.
