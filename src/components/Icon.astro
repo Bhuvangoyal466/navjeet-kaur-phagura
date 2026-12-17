@@ -1,0 +1,69 @@
+---
+import { faArrowRight, faBars, faBriefcase, faBuilding, faBusinessTime, faCalculator, faCalendarCheck, faChartLine, faCircleCheck, faCircleQuestion, faComments, faCompass, faEarthAmericas, faEnvelope, faFileArrowDown, faFileLines, faFileSignature, faFlagCheckered, faGlobe, faGraduationCap, faHandshake, faHeartPulse, faHouseChimney, faHouseUser, faKey, faListCheck, faLocationDot, faPassport, faPhone, faPiggyBank, faScaleBalanced, faScaleUnbalanced, faShieldHalved, faStar, faUmbrellaBeach, faUser, faUsers, faVault, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faInstagram, faLinkedin, faLinkedinIn, faSquareInstagram } from "@fortawesome/free-brands-svg-icons";
+const icons = {
+  "fa-arrow-right": faArrowRight,
+  "fa-bars": faBars,
+  "fa-briefcase": faBriefcase,
+  "fa-building": faBuilding,
+  "fa-business-time": faBusinessTime,
+  "fa-calculator": faCalculator,
+  "fa-calendar-check": faCalendarCheck,
+  "fa-chart-line": faChartLine,
+  "fa-circle-check": faCircleCheck,
+  "fa-circle-question": faCircleQuestion,
+  "fa-comments": faComments,
+  "fa-compass": faCompass,
+  "fa-earth-americas": faEarthAmericas,
+  "fa-envelope": faEnvelope,
+  "fa-file-arrow-down": faFileArrowDown,
+  "fa-file-lines": faFileLines,
+  "fa-file-signature": faFileSignature,
+  "fa-flag-checkered": faFlagCheckered,
+  "fa-globe": faGlobe,
+  "fa-graduation-cap": faGraduationCap,
+  "fa-handshake": faHandshake,
+  "fa-heart-pulse": faHeartPulse,
+  "fa-house-chimney": faHouseChimney,
+  "fa-house-user": faHouseUser,
+  "fa-instagram": faInstagram,
+  "fa-key": faKey,
+  "fa-linkedin": faLinkedin,
+  "fa-linkedin-in": faLinkedinIn,
+  "fa-list-check": faListCheck,
+  "fa-location-dot": faLocationDot,
+  "fa-passport": faPassport,
+  "fa-phone": faPhone,
+  "fa-piggy-bank": faPiggyBank,
+  "fa-scale-balanced": faScaleBalanced,
+  "fa-scale-unbalanced": faScaleUnbalanced,
+  "fa-shield-halved": faShieldHalved,
+  "fa-square-instagram": faSquareInstagram,
+  "fa-star": faStar,
+  "fa-umbrella-beach": faUmbrellaBeach,
+  "fa-user": faUser,
+  "fa-users": faUsers,
+  "fa-vault": faVault,
+  "fa-xmark": faXmark,
+};
+
+const { class: className = "", ...attrs } = Astro.props;
+const classes = String(className).split(/\s+/).filter(Boolean);
+const name = classes.find((part) => part in icons);
+if (!name) throw new Error(`Unmapped icon: ${className}`);
+const [width, height, , , paths] = icons[name].icon;
+const styling = classes.filter((part) => part !== "fa-solid" && part !== "fa-brands" && part !== name);
+---
+<svg
+  {...attrs}
+  class:list={["site-icon", ...styling]}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${width} ${height}`}
+  width="1em"
+  height="1em"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {(Array.isArray(paths) ? paths : [paths]).map((path) => <path d={path} />)}
+</svg>
