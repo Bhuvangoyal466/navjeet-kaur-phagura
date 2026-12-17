@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import LandingForm from "../components/LandingForm.astro";
+import Reviews from "../components/Reviews.astro";
 import { site } from "../config/site.js";
 
 const year = new Date().getFullYear();
@@ -9,20 +10,6 @@ const checklistPoints = [
   "A simple place to organise your financial questions",
   "Prompts to help you think about what matters next",
   "A practical starting point for a conversation",
-];
-
-// PLACEHOLDER: confirm each person has given written consent, and that Experior's rules allow testimonials
-const testimonials = [
-  {
-    quote: "Navjeet explained RESPs and our TFSA in plain language, and for the first time we felt like we had a plan for our kids instead of just hoping. No pressure at all.",
-    name: "Priya S.",
-    role: "Family in Surrey, BC",
-  },
-  {
-    quote: "I'd been leaving money sitting in my corporation with no idea what to do with it. She walked me through my options and worked alongside my accountant. Really clear and patient.",
-    name: "Jason M.",
-    role: "Business owner, Langley",
-  },
 ];
 
 const stats = [
@@ -110,20 +97,7 @@ const stats = [
       </div>
     </section>
 
-    <!-- Testimonials -->
-    <section class="pb-14 lg:pb-20">
-      <div class="container-site grid gap-6 md:grid-cols-2">
-        {testimonials.map((t) => (
-          <figure class="card-shadow flex flex-col rounded-2xl border border-line bg-white p-6">
-            <blockquote class="flex-1 text-ink">“{t.quote}”</blockquote>
-            <figcaption class="mt-4">
-              <p class="font-semibold text-navy">{t.name}</p>
-              <p class="text-sm text-muted">{t.role}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+    <Reviews variant="landing" />
 
     <!-- Short about + booking -->
     <section class="bg-navy py-14 text-white lg:py-20">

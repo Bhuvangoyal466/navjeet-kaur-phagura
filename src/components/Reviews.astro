@@ -1,241 +1,71 @@
 ---
-import { reviews } from "../config/reviews.js";
+import { getPublishedReviews } from "../config/reviews.js";
+
+const { variant = "home" } = Astro.props;
+const isLanding = variant === "landing";
+const reviews = getPublishedReviews();
+const expectations = [
+  { title: "Your priorities first", description: "Start with the questions, responsibilities and goals that matter to you.", icon: "fa-list-check" },
+  { title: "Clear explanations", description: "Explore the available information in plain language, with time to ask questions.", icon: "fa-comments" },
+  { title: "At your own pace", description: "Consider a possible next step without an obligation to proceed.", icon: "fa-handshake" },
+];
 ---
 
-{reviews.length > 0 && (
-<section id="reviews" class="section-pad bg-cream">
+<section
+  id={isLanding ? "start-expectations" : "reviews"}
+  class:list={[isLanding ? "pb-14 lg:pb-20" : "section-pad bg-cream"]}
+  aria-labelledby={isLanding ? "start-reviews-heading" : "reviews-heading"}
+>
   <div class="container-site">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow text-gold-ink">Kind Words</p>
-      <h2 class="mt-4 text-navy">What clients say</h2>
+    <div class="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+      <h2 id={isLanding ? "start-reviews-heading" : "reviews-heading"} class="text-navy">
+        {reviews.length ? "What clients say" : "What to expect from a conversation"}
+      </h2>
+      {!reviews.length && (
+        <p class="mt-3 text-muted">
+          A first conversation is an opportunity to ask questions and decide whether further guidance is right for you.
+        </p>
+      )}
     </div>
-
-    <div class="rv mt-12" data-carousel role="region" aria-roledescription="carousel" aria-label="Client reviews">
-      <div class="rv-viewport" data-viewport>
-        <div class="rv-track" data-track>
-          {reviews.map((r, i) =>
-            <figure class="rv-slide rounded-2xl border border-line bg-white p-8 card-shadow" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
-              <i class="fa-solid fa-quote-left rv-quote" aria-hidden="true"></i>
-              <div class="mt-4 flex gap-1 text-gold" aria-label={`${r.rating ?? 5} out of 5 stars`}>
-                {Array.from({ length: r.rating ?? 5 }).map(() => <i class="fa-solid fa-star text-sm" aria-hidden="true"></i>)}
+    {reviews.length ? (
+      <div class:list={["grid gap-6", reviews.length === 1 ? "mx-auto max-w-2xl" : reviews.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"]} data-approved-reviews>
+        {reviews.map((review) => (
+          <figure class="card-shadow flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
+            {review.rating !== null && (
+              <div class="mb-4 flex gap-1 text-gold-ink" aria-label={`${review.rating} out of 5 stars`} role="img">
+                {Array.from({ length: review.rating }).map(() => <i class="fa-solid fa-star text-sm" aria-hidden="true"></i>)}
               </div>
-              <blockquote class="mt-4 text-sm leading-relaxed text-muted">{r.text}</blockquote>
-              <figcaption class="mt-6 flex items-center gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-full bg-navy font-bold text-gold-2">{r.name.charAt(0)}</span>
-                <span>
-                  <span class="block text-sm font-bold text-navy">{r.name}</span>
-                  <span class="block text-xs text-muted">{r.role}{r.source ? ` · ${r.source}` : ""}</span>
-                </span>
-              </figcaption>
-            </figure>
-          )}
-        </div>
+            )}
+            <blockquote class="flex-1 leading-relaxed text-ink">“{review.text}”</blockquote>
+            <figcaption class="mt-6 flex items-start gap-3 border-t border-line pt-5">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy font-bold text-gold-2" aria-hidden="true">
+                {review.name.charAt(0)}
+              </span>
+              <div class="min-w-0">
+                <p class="break-words text-sm font-bold text-navy">{review.name}</p>
+                {review.role && <p class="mt-1 break-words text-xs text-muted">{review.role}</p>}
+                {review.sourceUrl ? (
+                  <a class="mt-1 inline-block text-xs font-semibold text-gold-ink underline" href={review.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {review.source || "View original review"}
+                  </a>
+                ) : review.source && <p class="mt-1 text-xs text-muted">{review.source}</p>}
+              </div>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-
-      <div class="mt-8 flex items-center justify-center gap-5" data-controls>
-        <button type="button" data-prev class="rv-btn" aria-label="Previous review">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </button>
-        <div class="flex items-center gap-2" data-dots></div>
-        <button type="button" data-next class="rv-btn" aria-label="Next review">
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </button>
+    ) : (
+      <div class="grid gap-5 md:grid-cols-3" data-review-fallback>
+        {expectations.map(({ title, description, icon }) => (
+          <article class="card-shadow rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <span class="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-cream text-gold-ink">
+              <i class={`fa-solid ${icon}`} aria-hidden="true"></i>
+            </span>
+            <h3 class="text-navy">{title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{description}</p>
+          </article>
+        ))}
       </div>
-
-      <div class="rv-progress mx-auto mt-6" aria-hidden="true"><span data-bar></span></div>
-    </div>
+    )}
   </div>
 </section>
-)}
-
-<style>
-  .rv-viewport { overflow: hidden; padding: 12px 4px 20px; margin: -12px -4px -20px; }
-  .rv-track { display: flex; gap: 24px; transition: transform .8s cubic-bezier(.22, 1, .36, 1); will-change: transform; touch-action: pan-y; }
-  .rv-slide { flex: 0 0 100%; transition: transform .4s ease; }
-  .rv-slide:hover { transform: translateY(-6px); }
-  .rv-quote { font-size: 1.75rem; color: rgb(var(--color-gold) / .65); }
-
-  .rv-btn {
-    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px;
-    border: 1px solid rgb(var(--color-navy) / .2); background: #fff; color: rgb(var(--color-navy));
-    transition: background-color .3s ease, color .3s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
-  }
-  .rv-btn:hover { background: rgb(var(--color-navy)); color: rgb(var(--color-gold-2)); transform: scale(1.1); }
-  .rv-btn:active { transform: scale(.95); }
-
-  .rv-dot { height: 8px; width: 8px; border-radius: 9999px; background: rgb(var(--color-navy) / .2); transition: width .4s ease, background-color .3s ease; }
-  .rv-dot.is-active { width: 28px; background: rgb(var(--color-gold)); }
-
-  .rv-progress { height: 3px; width: 140px; border-radius: 3px; background: rgb(var(--color-navy) / .1); overflow: hidden; }
-  .rv-progress span { display: block; height: 100%; width: 100%; background: rgb(var(--color-gold)); transform: scaleX(0); transform-origin: left; }
-  .rv-progress span.run { animation: rv-fill var(--rv-delay, 5000ms) linear forwards; }
-  @keyframes rv-fill { to { transform: scaleX(1); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .rv-track, .rv-slide, .rv-btn, .rv-dot { transition: none !important; }
-    .rv-progress span.run { animation: none; }
-  }
-</style>
-
-<script>
-  const root = document.querySelector("[data-carousel]");
-  if (root) {
-    const viewport = root.querySelector("[data-viewport]");
-    const track = root.querySelector("[data-track]");
-    const originals = [...track.children];
-    const n = originals.length;
-    const prevBtn = root.querySelector("[data-prev]");
-    const nextBtn = root.querySelector("[data-next]");
-    const dotsWrap = root.querySelector("[data-dots]");
-    const controls = root.querySelector("[data-controls]");
-    const bar = root.querySelector("[data-bar]");
-
-    const GAP = 24;
-    const DELAY = 5000;
-    const SLIDE_MS = 800;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let index = 0, perView = 1, slideW = 0, offset = 0;
-    let canLoop = false, animating = false;
-    let timer = null, fallback = null;
-    let hovering = false, kbFocus = false, visible = true;
-
-    const getPer = () => (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
-    const realIndex = () => ((index % n) + n) % n;
-
-    function place(i, animate) {
-      track.style.transition = animate && !reduce ? "" : "none";
-      track.style.transform = `translateX(${-(i + offset) * (slideW + GAP)}px)`;
-      [...dotsWrap.children].forEach((d, k) => d.classList.toggle("is-active", k === ((i % n) + n) % n));
-      if (!animate) void track.offsetWidth; // flush so the next animated move starts cleanly
-    }
-
-    function finish() {
-      if (!animating) return;
-      animating = false;
-      clearTimeout(fallback);
-      if (index >= n) { index -= n; place(index, false); }
-    }
-
-    function step(dir) {
-      if (!canLoop || animating) return;
-      if (dir < 0 && index === 0) { index = n; place(index, false); }
-      animating = true;
-      index += dir;
-      place(index, true);
-      fallback = setTimeout(finish, reduce ? 0 : SLIDE_MS + 100);
-    }
-
-    function goTo(i) {
-      if (!canLoop || animating || i === realIndex()) return;
-      animating = true;
-      index = i;
-      place(index, true);
-      fallback = setTimeout(finish, reduce ? 0 : SLIDE_MS + 100);
-    }
-
-    track.addEventListener("transitionend", (e) => { if (e.target === track) finish(); });
-
-    function buildDots() {
-      dotsWrap.innerHTML = "";
-      for (let i = 0; i < n; i++) {
-        const d = document.createElement("button");
-        d.type = "button";
-        d.className = "rv-dot";
-        d.setAttribute("aria-label", `Go to review ${i + 1}`);
-        d.addEventListener("click", () => { goTo(i); schedule(); });
-        dotsWrap.appendChild(d);
-      }
-    }
-
-    function layout() {
-      clearTimeout(fallback);
-      animating = false;
-      perView = getPer();
-      canLoop = n > perView;
-      track.querySelectorAll("[data-clone]").forEach((c) => c.remove());
-
-      slideW = (viewport.clientWidth - GAP * (perView - 1)) / perView;
-      originals.forEach((s) => (s.style.flex = `0 0 ${slideW}px`));
-
-      offset = 0;
-      if (canLoop) {
-        const mk = (s) => {
-          const c = s.cloneNode(true);
-          c.setAttribute("data-clone", "");
-          c.setAttribute("aria-hidden", "true");
-          return c;
-        };
-        track.prepend(...originals.slice(-perView).map(mk));
-        track.append(...originals.slice(0, perView).map(mk));
-        offset = perView;
-      }
-
-      controls.style.display = canLoop ? "" : "none";
-      index = canLoop ? realIndex() : 0;
-      buildDots();
-      place(index, false);
-    }
-
-    function runBar() {
-      if (!bar) return;
-      bar.classList.remove("run");
-      void bar.offsetWidth;
-      bar.style.setProperty("--rv-delay", `${DELAY}ms`);
-      bar.classList.add("run");
-    }
-
-    function stop() {
-      clearTimeout(timer);
-      bar?.classList.remove("run");
-    }
-
-    function schedule() {
-      stop();
-      if (!canLoop || hovering || kbFocus || !visible || document.hidden) return;
-      runBar();
-      timer = setTimeout(() => { step(1); schedule(); }, DELAY);
-    }
-
-    nextBtn.addEventListener("click", () => { step(1); schedule(); });
-    prevBtn.addEventListener("click", () => { step(-1); schedule(); });
-
-    // Pause on mouse hover only (not on touch, not after a mouse click)
-    root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; stop(); } });
-    root.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; schedule(); } });
-
-    // Pause only for real keyboard focus
-    root.addEventListener("focusin", (e) => { kbFocus = e.target.matches(":focus-visible"); if (kbFocus) stop(); });
-    root.addEventListener("focusout", () => { kbFocus = false; schedule(); });
-
-    root.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { step(1); schedule(); }
-      if (e.key === "ArrowLeft") { step(-1); schedule(); }
-    });
-
-    document.addEventListener("visibilitychange", schedule);
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        schedule();
-      }, { threshold: 0.2 }).observe(root);
-    }
-
-    // Swipe / drag
-    let startX = 0, dragging = false;
-    viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; dragging = true; });
-    window.addEventListener("pointerup", (e) => {
-      if (!dragging) return;
-      dragging = false;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 50) { step(dx < 0 ? 1 : -1); schedule(); }
-    });
-
-    let rz;
-    window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); schedule(); }, 120); });
-
-    layout();
-    schedule();
-  }
-</script>
