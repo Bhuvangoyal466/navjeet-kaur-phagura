@@ -1,9 +1,23 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
-import { site } from "./src/config/site.js";
+import { loadEnv } from "vite";
+import { resolveSeoSettings } from "./src/config/seo.js";
+
+const mode = process.env.NODE_ENV || "production";
+const env = loadEnv(mode, process.cwd(), "PUBLIC_");
+const seo = resolveSeoSettings({
+  siteUrl: env.PUBLIC_SITE_URL,
+  enableIndexing: env.PUBLIC_ENABLE_INDEXING,
+  deploymentEnvironment: process.env.VERCEL_ENV,
+  development: mode === "development",
+});
 
 export default defineConfig({
-  integrations: [tailwind(), sitemap()],
-  site: site.siteUrl.includes("PLACEHOLDER") ? "https://example.com" : site.siteUrl
+  site: seo.origin || undefined,
+  trailingSlash: "always",
+  integrations: [
+    tailwind(),
+    ...(seo.indexing ? [sitemap({ filter: (page) => new URL(page).pathname === "/" })] : []),
+  ],
 });
